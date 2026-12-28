@@ -3,8 +3,19 @@ import { Note } from "tonal";
 /** Our interval labels, matched to Tonal's names for them. */
 const tonalNames = {
   "1": "1P",
+  "2": "2M",
+  b3: "3m",
   "3": "3M",
+  "4": "4P",
+  b5: "5d",
   "5": "5P",
+  "#5": "5A",
+  "6": "6M",
+  bb7: "7d",
+  b7: "7m",
+  "7": "7M",
+  "9": "9M",
+  "#9": "9A",
 } as const;
 
 export type Interval = keyof typeof tonalNames;
@@ -13,4 +24,9 @@ export function noteAbove(root: string, interval: Interval): string {
   const note = Note.transpose(root, tonalNames[interval]);
   if (!note) throw new Error(`No note is a ${interval} above "${root}"`);
   return note;
+}
+
+/** The everyday name of a double sharp or flat, such as A for Bbb. Other notes have none. */
+export function simpleName(note: string): string | undefined {
+  return Math.abs(Note.get(note).alt) > 1 ? Note.simplify(note) : undefined;
 }
