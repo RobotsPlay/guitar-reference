@@ -9,10 +9,15 @@
   --color-header-text: light-dark(#0b2230, #e8f6ff);
   --color-focus: light-dark(#0b567c, #8fd0f0);
 
-  /* One color per scale degree */
+  /* One color per scale degree, with the flat 5 on its own */
   --color-interval-1: light-dark(#9c1c1c, #ff8a7a);
+  --color-interval-2: light-dark(#9525a7, #a74f9f);
   --color-interval-3: light-dark(#163c75, #2d81f2);
+  --color-interval-4: light-dark(#02899f, #32b4bb);
+  --color-interval-flat-5: light-dark(#7f6c0a, #ffcc3b);
   --color-interval-5: light-dark(#04a94b, #7ffeb0);
+  --color-interval-6: light-dark(#ac6ffb, #c0a5fe);
+  --color-interval-7: light-dark(#e67313, #ad6527);
 
   --font-title: var(--font-zilla-slab), Rockwell, serif;
   --font-body: var(--font-atkinson-hyperlegible), Verdana, sans-serif;

@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
 import styles from "./section.module.css";
 
-export function Section({ heading, children }: { heading: string; children: ReactNode }) {
+export function Section({ heading, children }: { heading: ReactNode; children: ReactNode }) {
   const headingId = useId();
 
   return (
