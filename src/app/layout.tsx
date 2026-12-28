@@ -20,7 +20,7 @@ const atkinsonHyperlegible = Atkinson_Hyperlegible({
 export const metadata: Metadata = {
   title: "Guitar Reference",
   description: "Guitar chords and scales, the notes in them, and how they relate to keys.",
-  // Applies to every page until John's review is done.
+  // Applies to every page until the content has been reviewed.
   robots: { index: false, follow: false },
 };
 

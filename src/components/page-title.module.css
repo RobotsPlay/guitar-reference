@@ -5,7 +5,8 @@
 }
 
 .title {
-  font-size: 3.25rem;
+  /* The screen-width part keeps long words whole when text is enlarged. */
+  font-size: min(3.25rem, 1.5rem + 8vw);
   overflow-wrap: break-word;
 }
 
