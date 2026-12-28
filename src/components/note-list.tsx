@@ -22,6 +22,7 @@ const intervalColors: Record<Interval, string> = {
   "#9": "var(--color-interval-2)",
 };
 
+/** Read aloud with a pause between note and interval, as in "E flat, flat third". */
 export function NoteList({ notes }: { notes: ChordNote[] }) {
   return (
     <ul className={styles.list} role="list">
@@ -33,9 +34,7 @@ export function NoteList({ notes }: { notes: ChordNote[] }) {
         >
           <SpokenText
             shown={simpleNote ? `${note} (${simpleNote})` : note}
-            spoken={
-              simpleNote ? `${noteInWords(note)}, ${noteInWords(simpleNote)}` : noteInWords(note)
-            }
+            spoken={`${[note, ...(simpleNote ? [simpleNote] : [])].map(noteInWords).join(", ")},`}
           />{" "}
           <small className={styles.interval}>
             <SpokenText

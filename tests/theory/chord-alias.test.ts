@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
-import { listChords, otherChordName } from "@/theory";
+import { chordAlias, listChords } from "@/theory";
 import { pitchOf } from "../data/counting-rules";
 import { findChord } from "./find-chord";
 
-describe("a chord's other name", () => {
+describe("a chord's alias", () => {
   test.each([
     ["C#m7", "Dbm7"],
     ["D# major", "Eb major"],
@@ -13,8 +13,8 @@ describe("a chord's other name", () => {
     ["B major", "Cb major"],
     ["Bmaj7", "Cbmaj7"],
   ])("%s and %s name each other", (one, other) => {
-    expect(otherChordName(findChord(one))?.name).toBe(other);
-    expect(otherChordName(findChord(other))?.name).toBe(one);
+    expect(chordAlias(findChord(one))?.name).toBe(other);
+    expect(chordAlias(findChord(other))?.name).toBe(one);
   });
 
   test.each([
@@ -25,26 +25,26 @@ describe("a chord's other name", () => {
     ["B#m7b5", "Cm7b5"],
     ["B#dim7", "Cdim7"],
   ])("%s names %s, but not the reverse", (unusual, common) => {
-    expect(otherChordName(findChord(unusual))?.name).toBe(common);
-    expect(otherChordName(findChord(common))).toBeUndefined();
+    expect(chordAlias(findChord(unusual))?.name).toBe(common);
+    expect(chordAlias(findChord(common))).toBeUndefined();
   });
 
   test.each(["C major", "Bm7", "E7"])("%s has none", (name) => {
-    expect(otherChordName(findChord(name))).toBeUndefined();
+    expect(chordAlias(findChord(name))).toBeUndefined();
   });
 
   test("is always the same type of chord on the same pitch", () => {
     const pairs = listChords().flatMap((chord) => {
-      const other = otherChordName(chord);
-      return other ? [{ chord, other }] : [];
+      const alias = chordAlias(chord);
+      return alias ? [{ chord, alias }] : [];
     });
 
     // 20 types on ten sharp and flat roots, four for B and Cb, six for E# and B#.
     expect(pairs).toHaveLength(210);
-    for (const { chord, other } of pairs) {
-      expect(other.type).toBe(chord.type);
-      expect(other.root).not.toBe(chord.root);
-      expect(pitchOf(other.root)).toBe(pitchOf(chord.root));
+    for (const { chord, alias } of pairs) {
+      expect(alias.type).toBe(chord.type);
+      expect(alias.root).not.toBe(chord.root);
+      expect(pitchOf(alias.root)).toBe(pitchOf(chord.root));
     }
   });
 });

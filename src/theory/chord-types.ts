@@ -1,6 +1,6 @@
 import type { Interval } from "./intervals";
 
-interface ChordTypeEntry {
+export interface ChordType {
   /** How the type is written after a root, such as the `m7` in Am7. */
   symbol: string;
   /** True when the symbol is a word of its own, as in "C major". */
@@ -154,6 +154,6 @@ export const chordTypes = [
     addressPart: "7-sharp-9",
     intervals: ["1", "3", "5", "b7", "#9"],
   },
-] as const satisfies readonly ChordTypeEntry[];
+] as const satisfies readonly ChordType[];
 
-export type ChordType = (typeof chordTypes)[number];
+export type ChordTypeSymbol = (typeof chordTypes)[number]["symbol"];

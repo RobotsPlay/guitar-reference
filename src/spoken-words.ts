@@ -3,6 +3,7 @@ import type { Chord, Interval } from "@/theory";
 /** Words for screen readers, which skip or misread symbols such as # and b. */
 
 const accidentalWords: Record<string, string> = {
+  "": "",
   "#": " sharp",
   "##": " double sharp",
   b: " flat",
@@ -28,7 +29,9 @@ const intervalWords: Record<Interval, string> = {
 
 /** Such as "B double flat" for Bbb. */
 export function noteInWords(note: string): string {
-  return note.charAt(0) + (accidentalWords[note.slice(1)] ?? "");
+  const accidental = accidentalWords[note.slice(1)];
+  if (accidental === undefined) throw new Error(`No words for the note "${note}"`);
+  return note.charAt(0) + accidental;
 }
 
 /** Such as "flat third" for b3. */
@@ -37,6 +40,6 @@ export function intervalInWords(interval: Interval): string {
 }
 
 /** Such as "C sharp minor 7th" for C#m7. */
-export function chordInWords({ root, typeName }: Chord): string {
-  return `${noteInWords(root)} ${typeName.toLowerCase()}`;
+export function chordInWords({ root, type }: Chord): string {
+  return `${noteInWords(root)} ${type.name.toLowerCase()}`;
 }

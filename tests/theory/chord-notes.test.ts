@@ -20,8 +20,8 @@ describe("a chord's notes", () => {
   });
 
   test.each(namedChords)("$name is the right distances above its root", ({ chord }) => {
-    const answer = chordAnswers.find(({ type }) => type === chord.type);
-    if (!answer) throw new Error(`No published notes for the type ${chord.type}`);
+    const answer = chordAnswers.find(({ type }) => type === chord.type.symbol);
+    if (!answer) throw new Error(`No published notes for the type ${chord.type.symbol}`);
     const notes = chordNotes(chord);
 
     expect(notes.map(({ interval }) => interval)).toEqual(

@@ -1,9 +1,10 @@
 import { chordAddress } from "@/addresses";
+import { ChordName } from "@/components/chord-name";
 import { LinkList } from "@/components/link-list";
 import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
 import { SpokenText } from "@/components/spoken-text";
-import { chordInWords, noteInWords } from "@/spoken-words";
+import { noteInWords } from "@/spoken-words";
 import { listChords } from "@/theory";
 
 /** A placeholder that links to every page built so far. The lookup screen replaces it. */
@@ -21,7 +22,7 @@ export default function HomePage() {
           <LinkList
             links={chords.map((chord) => ({
               href: chordAddress(chord),
-              text: <SpokenText shown={chord.name} spoken={chordInWords(chord)} />,
+              text: <ChordName chord={chord} />,
             }))}
           />
         </Section>

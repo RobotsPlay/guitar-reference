@@ -21,7 +21,7 @@ test("the C major page shows the chord's notes and fits the screen", async ({ pa
   await expect(title(page)).toHaveText("C major");
   await expect(page.getByText("also called")).toHaveCount(0);
 
-  await expect(notes(page)).toHaveText([/^C\s*Root$/, /^E\s*3/, /^G\s*5/]);
+  await expect(notes(page)).toHaveText([/^C.*Root$/, /^E.*3/, /^G.*5/]);
 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expectNoSidewaysScrolling(page);
@@ -52,10 +52,10 @@ test("symbols are spoken as words, and a double flat shows its simple name", asy
   await expect(notes(page).last()).toContainText("Bbb (A)");
   await expect(page.getByRole("region", { name: "Notes" })).toMatchAriaSnapshot(`
     - list:
-      - listitem: C Root
-      - listitem: E flat flat third
-      - listitem: G flat flat fifth
-      - listitem: B double flat, A double flat seventh
+      - listitem: C, Root
+      - listitem: E flat, flat third
+      - listitem: G flat, flat fifth
+      - listitem: B double flat, A, double flat seventh
   `);
 });
 

@@ -1,16 +1,9 @@
-import { chordTypes, type ChordType } from "./chord-types";
+import { chordTypes, type ChordType, type ChordTypeSymbol } from "./chord-types";
 import { noteAbove, simpleName, type Interval } from "./intervals";
 
 export interface Chord {
   root: string;
-  /** The type's symbol, such as `m7`. */
-  type: ChordType["symbol"];
-  /** True when the symbol is a word of its own, as in "C major". */
-  typeIsWord: boolean;
-  /** The type's full name, such as "Minor 7th". */
-  typeName: string;
-  /** How the chord's type is written in a page address. */
-  typeAddressPart: string;
+  type: ChordType;
   /** The chord as it is written, such as C#m7 or C major. */
   name: string;
 }
@@ -44,14 +37,14 @@ const roots = [
 ];
 
 /** Roots with only the chords that key pages need. */
-const extraChords: { root: string; types: ChordType["symbol"][] }[] = [
+const extraChords: { root: string; types: ChordTypeSymbol[] }[] = [
   { root: "Cb", types: ["major", "maj7"] },
   { root: "E#", types: ["dim", "m7b5", "dim7"] },
   { root: "B#", types: ["dim", "m7b5", "dim7"] },
 ];
 
 /** E# and B# point to F and C, but not the reverse: few players look for those names. */
-const otherRoots: Record<string, string> = {
+const aliasRoots: Record<string, string> = {
   "C#": "Db",
   Db: "C#",
   "D#": "Eb",
@@ -69,14 +62,7 @@ const otherRoots: Record<string, string> = {
 };
 
 function chord(root: string, type: ChordType): Chord {
-  return {
-    root,
-    type: type.symbol,
-    typeIsWord: type.symbolIsWord,
-    typeName: type.name,
-    typeAddressPart: type.addressPart,
-    name: `${root}${type.symbolIsWord ? " " : ""}${type.symbol}`,
-  };
+  return { root, type, name: `${root}${type.symbolIsWord ? " " : ""}${type.symbol}` };
 }
 
 const chords: readonly Chord[] = [
@@ -92,16 +78,14 @@ export function listChords(): readonly Chord[] {
 }
 
 /** The chord's notes from the root up, each with its interval. */
-export function chordNotes(chord: Chord): ChordNote[] {
-  const type = chordTypes.find(({ symbol }) => symbol === chord.type);
-  if (!type) throw new Error(`No chord type is written "${chord.type}"`);
+export function chordNotes({ root, type }: Chord): ChordNote[] {
   return type.intervals.map((interval) => {
-    const note = noteAbove(chord.root, interval);
+    const note = noteAbove(root, interval);
     return { note, simpleNote: simpleName(note), interval };
   });
 }
 
-/** The same chord under its other name, such as Dbm7 for C#m7, if that name has a page. */
-export function otherChordName({ root, type }: Chord): Chord | undefined {
-  return chords.find((other) => other.root === otherRoots[root] && other.type === type);
+/** The same chord under its other correct name, such as Dbm7 for C#m7, if that has a page. */
+export function chordAlias({ root, type }: Chord): Chord | undefined {
+  return chords.find((alias) => alias.root === aliasRoots[root] && alias.type === type);
 }

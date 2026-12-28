@@ -3,6 +3,6 @@
  * keeps it that way. It answers with names and facts. A chord says how its type is
  * written in an address, but building addresses and pages is the app's job.
  */
-export { chordNotes, listChords, otherChordName } from "./chords";
+export { chordAlias, chordNotes, listChords } from "./chords";
 export type { Chord, ChordNote } from "./chords";
 export type { Interval } from "./intervals";
