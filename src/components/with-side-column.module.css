@@ -1,0 +1,17 @@
+@media (min-width: 64em) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+    padding-right: var(--page-gutter);
+  }
+
+  .side {
+    /* Sections inside take their side padding from this. */
+    --page-gutter: 1.375rem;
+
+    margin-block: 1.75rem;
+    border-radius: 16px;
+    background: var(--color-tint);
+  }
+}

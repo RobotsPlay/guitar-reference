@@ -2,8 +2,8 @@
  * Notes copied from published references, never from the app or from Tonal.
  * Every entry names its source, which prints that chord's or scale's notes with this spelling.
  *
- * All 20 chord types and 12 scale types are here, and every chord and scale with a double sharp
- * or flat under the name the picker opens. The counting rules cover the rest.
+ * All 20 chord types, 12 scale types and 30 key signatures are here, and every chord and scale
+ * with a double sharp or flat under the name the picker opens. The counting rules cover the rest.
  */
 export interface ChordAnswer {
   chord: string;
@@ -16,6 +16,14 @@ export interface ScaleAnswer {
   scale: string;
   type: string;
   notes: { note: string; interval: string }[];
+  source: string;
+}
+
+export interface KeyAnswer {
+  key: string;
+  /** Such as "4 sharps" or "no sharps or flats". */
+  signature: string;
+  notes: string[];
   source: string;
 }
 
@@ -468,5 +476,189 @@ export const scaleAnswers: ScaleAnswer[] = [
       { note: "F##", interval: "7" },
     ],
     source: "https://muted.io/g-sharp-minor-scale/",
+  },
+];
+
+/** Major keys, then minor keys, each from C up. */
+export const keyAnswers: KeyAnswer[] = [
+  {
+    key: "C major",
+    signature: "no sharps or flats",
+    notes: ["C", "D", "E", "F", "G", "A", "B"],
+    source: "https://en.wikipedia.org/wiki/C_major",
+  },
+  {
+    key: "C# major",
+    signature: "7 sharps",
+    notes: ["C#", "D#", "E#", "F#", "G#", "A#", "B#"],
+    source: "https://en.wikipedia.org/wiki/C-sharp_major",
+  },
+  {
+    key: "Db major",
+    signature: "5 flats",
+    notes: ["Db", "Eb", "F", "Gb", "Ab", "Bb", "C"],
+    source: "https://en.wikipedia.org/wiki/D-flat_major",
+  },
+  {
+    key: "D major",
+    signature: "2 sharps",
+    notes: ["D", "E", "F#", "G", "A", "B", "C#"],
+    source: "https://en.wikipedia.org/wiki/D_major",
+  },
+  {
+    key: "Eb major",
+    signature: "3 flats",
+    notes: ["Eb", "F", "G", "Ab", "Bb", "C", "D"],
+    source: "https://en.wikipedia.org/wiki/E-flat_major",
+  },
+  {
+    key: "E major",
+    signature: "4 sharps",
+    notes: ["E", "F#", "G#", "A", "B", "C#", "D#"],
+    source: "https://en.wikipedia.org/wiki/E_major",
+  },
+  {
+    key: "F major",
+    signature: "1 flat",
+    notes: ["F", "G", "A", "Bb", "C", "D", "E"],
+    source: "https://en.wikipedia.org/wiki/F_major",
+  },
+  {
+    key: "F# major",
+    signature: "6 sharps",
+    notes: ["F#", "G#", "A#", "B", "C#", "D#", "E#"],
+    source: "https://en.wikipedia.org/wiki/F-sharp_major",
+  },
+  {
+    key: "Gb major",
+    signature: "6 flats",
+    notes: ["Gb", "Ab", "Bb", "Cb", "Db", "Eb", "F"],
+    source: "https://en.wikipedia.org/wiki/G-flat_major",
+  },
+  {
+    key: "G major",
+    signature: "1 sharp",
+    notes: ["G", "A", "B", "C", "D", "E", "F#"],
+    source: "https://en.wikipedia.org/wiki/G_major",
+  },
+  {
+    key: "Ab major",
+    signature: "4 flats",
+    notes: ["Ab", "Bb", "C", "Db", "Eb", "F", "G"],
+    source: "https://en.wikipedia.org/wiki/A-flat_major",
+  },
+  {
+    key: "A major",
+    signature: "3 sharps",
+    notes: ["A", "B", "C#", "D", "E", "F#", "G#"],
+    source: "https://en.wikipedia.org/wiki/A_major",
+  },
+  {
+    key: "Bb major",
+    signature: "2 flats",
+    notes: ["Bb", "C", "D", "Eb", "F", "G", "A"],
+    source: "https://en.wikipedia.org/wiki/B-flat_major",
+  },
+  {
+    key: "B major",
+    signature: "5 sharps",
+    notes: ["B", "C#", "D#", "E", "F#", "G#", "A#"],
+    source: "https://en.wikipedia.org/wiki/B_major",
+  },
+  {
+    key: "Cb major",
+    signature: "7 flats",
+    notes: ["Cb", "Db", "Eb", "Fb", "Gb", "Ab", "Bb"],
+    source: "https://en.wikipedia.org/wiki/C-flat_major",
+  },
+  {
+    key: "C minor",
+    signature: "3 flats",
+    notes: ["C", "D", "Eb", "F", "G", "Ab", "Bb"],
+    source: "https://en.wikipedia.org/wiki/C_minor",
+  },
+  {
+    key: "C# minor",
+    signature: "4 sharps",
+    notes: ["C#", "D#", "E", "F#", "G#", "A", "B"],
+    source: "https://en.wikipedia.org/wiki/C-sharp_minor",
+  },
+  {
+    key: "D minor",
+    signature: "1 flat",
+    notes: ["D", "E", "F", "G", "A", "Bb", "C"],
+    source: "https://en.wikipedia.org/wiki/D_minor",
+  },
+  {
+    key: "D# minor",
+    signature: "6 sharps",
+    notes: ["D#", "E#", "F#", "G#", "A#", "B", "C#"],
+    source: "https://en.wikipedia.org/wiki/D-sharp_minor",
+  },
+  {
+    key: "Eb minor",
+    signature: "6 flats",
+    notes: ["Eb", "F", "Gb", "Ab", "Bb", "Cb", "Db"],
+    source: "https://en.wikipedia.org/wiki/E-flat_minor",
+  },
+  {
+    key: "E minor",
+    signature: "1 sharp",
+    notes: ["E", "F#", "G", "A", "B", "C", "D"],
+    source: "https://en.wikipedia.org/wiki/E_minor",
+  },
+  {
+    key: "F minor",
+    signature: "4 flats",
+    notes: ["F", "G", "Ab", "Bb", "C", "Db", "Eb"],
+    source: "https://en.wikipedia.org/wiki/F_minor",
+  },
+  {
+    key: "F# minor",
+    signature: "3 sharps",
+    notes: ["F#", "G#", "A", "B", "C#", "D", "E"],
+    source: "https://en.wikipedia.org/wiki/F-sharp_minor",
+  },
+  {
+    key: "G minor",
+    signature: "2 flats",
+    notes: ["G", "A", "Bb", "C", "D", "Eb", "F"],
+    source: "https://en.wikipedia.org/wiki/G_minor",
+  },
+  {
+    key: "G# minor",
+    signature: "5 sharps",
+    notes: ["G#", "A#", "B", "C#", "D#", "E", "F#"],
+    source: "https://en.wikipedia.org/wiki/G-sharp_minor",
+  },
+  {
+    key: "Ab minor",
+    signature: "7 flats",
+    notes: ["Ab", "Bb", "Cb", "Db", "Eb", "Fb", "Gb"],
+    source: "https://en.wikipedia.org/wiki/A-flat_minor",
+  },
+  {
+    key: "A minor",
+    signature: "no sharps or flats",
+    notes: ["A", "B", "C", "D", "E", "F", "G"],
+    source: "https://en.wikipedia.org/wiki/A_minor",
+  },
+  {
+    key: "A# minor",
+    signature: "7 sharps",
+    notes: ["A#", "B#", "C#", "D#", "E#", "F#", "G#"],
+    source: "https://en.wikipedia.org/wiki/A-sharp_minor",
+  },
+  {
+    key: "Bb minor",
+    signature: "5 flats",
+    notes: ["Bb", "C", "Db", "Eb", "F", "Gb", "Ab"],
+    source: "https://en.wikipedia.org/wiki/B-flat_minor",
+  },
+  {
+    key: "B minor",
+    signature: "2 sharps",
+    notes: ["B", "C#", "D", "E", "F#", "G", "A"],
+    source: "https://en.wikipedia.org/wiki/B_minor",
   },
 ];

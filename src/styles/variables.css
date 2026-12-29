@@ -8,6 +8,7 @@
   --color-header: light-dark(#a8d2ea, #123f57);
   --color-header-text: light-dark(#0b2230, #e8f6ff);
   --color-focus: light-dark(#0b567c, #8fd0f0);
+  --color-tint: light-dark(#e4f1f9, #1b2f3b);
   --color-rule: light-dark(#d9dce1, #333942);
   --color-control-border: light-dark(#8b9099, #7b828e);
 

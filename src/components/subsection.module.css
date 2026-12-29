@@ -1,0 +1,14 @@
+.subsection {
+  margin-top: 1.125rem;
+}
+
+/* The section's heading already leaves room. */
+h2 + .subsection {
+  margin-top: 0;
+}
+
+.heading {
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}

@@ -5,6 +5,8 @@ export interface ChordType {
   symbol: string;
   /** True when the symbol is a word of its own, as in "C major". */
   symbolIsWord: boolean;
+  /** The brief form of a symbol that is a word, such as the `m` in Am for A minor. */
+  shortSymbol?: string;
   /** The type's full name, such as "Minor 7th". */
   name: string;
   /** How the type is written in a page address. */
@@ -17,6 +19,7 @@ export const chordTypes = [
   {
     symbol: "major",
     symbolIsWord: true,
+    shortSymbol: "",
     name: "Major",
     addressPart: "major",
     intervals: ["1", "3", "5"],
@@ -24,6 +27,7 @@ export const chordTypes = [
   {
     symbol: "minor",
     symbolIsWord: true,
+    shortSymbol: "m",
     name: "Minor",
     addressPart: "minor",
     intervals: ["1", "b3", "5"],

@@ -1,5 +1,5 @@
 import type { ChartLabel } from "@/chart-label";
-import type { Chord, ChordShape, Interval, PlayedNote, Scale } from "@/theory";
+import type { Chord, ChordShape, Interval, Key, PlayedNote, Scale } from "@/theory";
 
 /** Words for screen readers, which skip or misread symbols such as # and b. */
 
@@ -31,6 +31,16 @@ const intervalWords: Record<Interval, string> = {
   "#9": "sharp ninth",
 };
 
+const numeralWords: Record<string, string> = {
+  i: "one",
+  ii: "two",
+  iii: "three",
+  iv: "four",
+  v: "five",
+  vi: "six",
+  vii: "seven",
+};
+
 /** Such as "B double flat" for Bbb. */
 export function noteInWords(note: string): string {
   const accidental = accidentalWords[note.slice(1)];
@@ -51,6 +61,18 @@ export function chordInWords({ root, type }: Chord): string {
 /** Such as "C sharp Dorian" for C# Dorian. */
 export function scaleInWords({ root, type }: Scale): string {
   return `${noteInWords(root)} ${type.name}`;
+}
+
+/** Such as "C sharp minor" for C# minor. */
+export function keyInWords({ root, mode }: Key): string {
+  return `${noteInWords(root)} ${mode}`;
+}
+
+/** Only the number, such as "seven" for viiø7. The chord's name says the rest. */
+export function numeralInWords(numeral: string): string {
+  const words = numeralWords[/^[iv]*/i.exec(numeral)![0].toLowerCase()];
+  if (!words) throw new Error(`No words for the numeral "${numeral}"`);
+  return words;
 }
 
 /**
