@@ -1,7 +1,7 @@
 import { chordNotes, type Chord } from "./chords";
 import { heightOf, pitchOf, type Interval } from "./intervals";
 import { standard } from "./tunings/standard";
-import type { Finger, StoredShape, Tuning } from "./tunings/tuning";
+import type { Finger, StoredChord, StoredShape, Tuning } from "./tunings/tuning";
 
 export interface PlayedNote {
   /** 0 is the open string. */
@@ -46,7 +46,7 @@ export interface ChordShape {
 
 /** The chord's shapes: the usual one, then the rest from the nut up, those without the root lowest last. */
 export function chordShapes(chord: Chord, tuning: Tuning = standard): ChordShape[] {
-  const sameSound = ({ root, type }: { root: string; type: string }) =>
+  const sameSound = ({ root, type }: StoredChord) =>
     type === chord.type.symbol && pitchOf(root) === pitchOf(chord.root);
 
   const stored = tuning.chordShapes?.find(sameSound)?.shapes ?? [];

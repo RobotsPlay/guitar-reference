@@ -11,6 +11,11 @@ function scriptsIn(folder: string): string {
 }
 
 test("the shape file is never in a script sent to the browser", () => {
+  test.skip(
+    test.info().project.name !== "phone",
+    "It reads files, so the screen size is no matter.",
+  );
+
   // Frets of three shapes: C and F major barres, and an added power chord.
   const shapes = [/\[8,10,10,9,8,8\]/, /\[1,3,3,2,1,1\]/, /\b3,5,5,\w+,\w+\]/];
   // The server's scripts do have them, so this would notice if the build wrote them another way.

@@ -6,6 +6,8 @@ const x = null;
 const mutedE = "Low E string muted, so that the root is the lowest note.";
 const mutedA = "A string muted, so that the root is the lowest note.";
 const mutedEA = "Low E and A strings muted, so that the root is the lowest note.";
+// The open D string is the root and already sounds lowest in these.
+const mutedAboveRoot = "A string muted, so that the first string played is the root.";
 const mutedD = "D string muted, so that the root is the lowest note.";
 const listedTwice = "Listed twice. Fingers 2-1-3 kept, 3-2-4 dropped.";
 const addedPower = "Added: chords-db has no three-note power chord with its root on this string.";
@@ -554,7 +556,7 @@ export const chordShapes: readonly StoredChordShapes[] = [
       {
         frets: [x, x, 0, 10, 9, 8],
         fingers: [0, 0, 0, 3, 2, 1],
-        change: `${mutedA} ${fingersByHand}`,
+        change: `${mutedAboveRoot} ${fingersByHand}`,
       },
     ],
   },
@@ -567,7 +569,7 @@ export const chordShapes: readonly StoredChordShapes[] = [
       {
         frets: [x, x, 0, 10, 9, 7],
         fingers: [0, 0, 0, 4, 3, 1],
-        change: `${mutedA} ${fingersByHand}`,
+        change: `${mutedAboveRoot} ${fingersByHand}`,
       },
       { frets: [10, 11, 12, 10, 12, 10], fingers: [1, 2, 3, 1, 4, 1] },
     ],
@@ -620,7 +622,7 @@ export const chordShapes: readonly StoredChordShapes[] = [
       {
         frets: [x, x, 0, 9, 7, 9],
         fingers: [0, 0, 0, 3, 1, 4],
-        change: `${mutedA} ${fingersByHand}`,
+        change: `${mutedAboveRoot} ${fingersByHand}`,
       },
       { frets: [10, x, 11, 11, 10, 12], fingers: [1, 0, 2, 3, 1, 4] },
     ],

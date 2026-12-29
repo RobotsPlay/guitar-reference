@@ -1,5 +1,5 @@
 /**
- * The 39 usual shapes picked by hand, copied from the ticket that settled them. Everywhere else the
+ * The 39 usual shapes picked by hand, written out separately from the app's list. Everywhere else the
  * usual shape is the one nearest the nut with its root lowest.
  */
 export const pickedUsualShapes: Record<string, string> = {

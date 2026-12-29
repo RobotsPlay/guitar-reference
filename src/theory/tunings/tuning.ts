@@ -14,19 +14,20 @@ export interface StoredShape {
   change?: string;
 }
 
-export interface StoredChordShapes {
-  /** Any name for the root: shapes are stored once per sound. */
+/** A chord as the data lists it. Anything stored for it goes for every name of the same sound. */
+export interface StoredChord {
+  /** Any name for the root, such as C# or Db. */
   root: string;
   type: ChordTypeSymbol;
+}
+
+export interface StoredChordShapes extends StoredChord {
   /** Where two shapes tie for nearest the nut, the first one listed comes first. */
   shapes: readonly StoredShape[];
 }
 
 /** A chord whose usual shape was picked by hand, and the frets of that shape. */
-export interface UsualShape {
-  /** Any name for the root, as with stored shapes. */
-  root: string;
-  type: ChordTypeSymbol;
+export interface UsualShape extends StoredChord {
   frets: StoredShape["frets"];
 }
 

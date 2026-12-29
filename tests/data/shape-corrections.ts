@@ -4,7 +4,7 @@
  */
 
 /**
- * The 134 shapes with low strings muted, as they are now, so that the root is the lowest note.
+ * The 134 shapes with low strings muted, as they are now, so that they start on the root.
  */
 export const mutedShapes: Record<string, string[]> = {
   "C# major": ["x 4 6 6 6 4"],

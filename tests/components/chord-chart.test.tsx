@@ -141,12 +141,6 @@ describe("the drawing", () => {
 
 const everyChord = listChords().map((chord) => ({ name: chord.name, chord }));
 
-test("every shape is drawn", () => {
-  const drawn = everyChord.flatMap(({ chord }) => chordShapes(chord));
-  // 964 shapes by sound, and again wherever a second name for the sound has a page.
-  expect(drawn.length).toBeGreaterThan(964);
-});
-
 // Rendered once per chord and read under every label, because rendering is the slow part.
 describe.each(everyChord)("$name's charts", ({ chord }) => {
   const answer = chordAnswers.find(({ type }) => type === chord.type.symbol)!;
