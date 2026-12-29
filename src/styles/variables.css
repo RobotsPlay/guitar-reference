@@ -8,6 +8,16 @@
   --color-header: light-dark(#a8d2ea, #123f57);
   --color-header-text: light-dark(#0b2230, #e8f6ff);
   --color-focus: light-dark(#0b567c, #8fd0f0);
+  --color-rule: light-dark(#d9dce1, #333942);
+  --color-control-border: light-dark(#8b9099, #7b828e);
+
+  /* Chart lines, and one color per finger from the index to the pinky */
+  --color-string: light-dark(#8b9099, #7b828e);
+  --color-fret: light-dark(#c3c7ce, #454b55);
+  --color-finger-1: light-dark(#1d4ed8, #5497e6);
+  --color-finger-2: light-dark(#c2570c, #d7945d);
+  --color-finger-3: light-dark(#19a092, #7bf2ba);
+  --color-finger-4: light-dark(#722d58, #c65b94);
 
   /* One color per scale degree, with the flat 5 on its own */
   --color-interval-1: light-dark(#9c1c1c, #ff8a7a);

@@ -1,12 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-async function expectNoSidewaysScrolling(page: Page) {
-  const sideways = await page.evaluate(() => {
-    const { scrollWidth, clientWidth } = document.documentElement;
-    return scrollWidth - clientWidth;
-  });
-  expect(sideways).toBe(0);
-}
+import { expectNoSidewaysScrolling } from "./sideways-scrolling";
 
 const title = (page: Page) => page.getByRole("heading", { level: 1 });
 const notes = (page: Page) => page.getByRole("region", { name: "Notes" }).getByRole("listitem");

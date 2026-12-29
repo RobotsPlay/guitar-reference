@@ -30,3 +30,8 @@ export function noteAbove(root: string, interval: Interval): string {
 export function simpleName(note: string): string | undefined {
   return Math.abs(Note.get(note).alt) > 1 ? Note.simplify(note) : undefined;
 }
+
+/** The note's place among the 12 pitches, counting up from C. */
+export function pitchOf(note: string): number {
+  return Note.chroma(note);
+}

@@ -1,0 +1,225 @@
+.chart {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+
+/* Comes first for screen readers, and sits below the drawing for everyone else. */
+.caption {
+  order: 1;
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.usual {
+  font-weight: 700;
+}
+
+.bass {
+  width: fit-content;
+  margin: 0 auto 0.1875rem;
+  padding: 1px 7px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.text {
+  composes: spoken from "./spoken-text.module.css";
+}
+
+/*
+ * Drawn to fit its column, not scaled: spacing, dots and labels follow the column's
+ * width, while lines and outlines keep their thickness.
+ * Everything is placed from the string gap. Across, a drawing is five gaps, plus a dot and its
+ * barre outline on each side (0.72 of a gap and 12px), plus 22px for the starting fret.
+ */
+.drawing {
+  --string-gap: min(30px, (100cqi - 34px) / 5.72);
+  --dot-radius: calc(0.36 * var(--string-gap));
+  --barre-radius: calc(var(--dot-radius) + 4px);
+  --fret-gap: max(1.3 * var(--string-gap), 2 * var(--dot-radius) + 17px);
+  --open-radius: min(var(--dot-radius), 7.5px);
+  --first-string: calc(var(--dot-radius) + 27px);
+  --first-fret: calc(2 * var(--open-radius) + 18px);
+  --thickness: 1;
+
+  position: relative;
+  width: calc(5.72 * var(--string-gap) + 34px);
+  height: calc(var(--first-fret) + var(--rows) * var(--fret-gap) + 30px);
+  margin-inline: auto;
+}
+
+@container (max-width: 160px) {
+  .drawing {
+    --thickness: 0.75;
+  }
+}
+
+.drawing > * {
+  position: absolute;
+}
+
+/* Strings, dots, crosses and labels are centered on their string. */
+.string,
+.dot,
+.muted,
+.label {
+  left: calc(var(--first-string) + var(--string) * var(--string-gap));
+  translate: -50%;
+}
+
+/* Dots, barres and the starting fret are centered in their row. */
+.dot,
+.barre,
+.startFret {
+  --row-center: calc(var(--first-fret) + (var(--row) - 0.5) * var(--fret-gap));
+}
+
+/* Lines are borders, because browsers round those to whole pixels the same way every time. */
+.string {
+  top: var(--first-fret);
+  height: calc(var(--rows) * var(--fret-gap));
+  border-left: calc((3px - 0.32px * var(--string)) * var(--thickness)) solid var(--color-string);
+}
+
+.fret,
+.nut {
+  left: calc(var(--first-string) - 1px);
+  width: calc(5 * var(--string-gap) + 2px);
+}
+
+.fret {
+  top: calc(var(--first-fret) + var(--row) * var(--fret-gap));
+  border-top: 1.5px solid var(--color-fret);
+}
+
+.nut {
+  top: calc(var(--first-fret) - 4px);
+  height: 5px;
+  background: var(--color-text);
+}
+
+.startFret {
+  top: var(--row-center);
+  left: 0;
+  width: 22px;
+  font-size: min(0.9375rem, 18px);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  translate: 0 -50%;
+}
+
+.barre {
+  top: calc(var(--row-center) - var(--barre-radius));
+  left: calc(var(--first-string) + var(--from) * var(--string-gap) - var(--barre-radius));
+  width: calc((var(--to) - var(--from)) * var(--string-gap) + 2 * var(--barre-radius));
+  height: calc(2 * var(--barre-radius));
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--barre-radius);
+  background: var(--color-page);
+}
+
+/* A dot and the bar under its label share a color, which depends on the chosen label. */
+.dot,
+.label {
+  --color: var(--interval-color);
+}
+
+:global([data-chart-label="fingers"]) :is(.dot, .label) {
+  --color: var(--finger-color);
+}
+
+.dot {
+  --radius: var(--dot-radius);
+
+  top: var(--row-center);
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border: 3px solid var(--color);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--color) 14%, var(--color-page));
+  translate: -50% -50%;
+}
+
+.dot[data-root] {
+  background: var(--color);
+}
+
+.dot[data-open] {
+  --radius: var(--open-radius);
+  --row-center: calc(var(--open-radius) + 7.5px);
+}
+
+.muted {
+  top: calc(var(--open-radius) + 7.5px);
+  width: 10px;
+  height: 10px;
+  overflow: visible;
+  stroke: var(--color-text-soft);
+  stroke-width: 2;
+  translate: -50% -50%;
+}
+
+.label {
+  bottom: 1px;
+  font-size: min(1.1875rem, 0.9 * var(--string-gap));
+  font-weight: 700;
+  line-height: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Stands on the text's baseline, so labels of different sizes line up. */
+.printed::before {
+  content: "";
+  display: inline-block;
+  height: min(0.875rem, 0.7 * var(--string-gap));
+}
+
+.printed::after {
+  content: "";
+  display: block;
+  width: calc(0.64 * var(--string-gap));
+  height: 4px;
+  margin: 4px auto 0;
+  border-radius: 2px;
+  background: var(--color);
+}
+
+/* Longer labels are set smaller, so that neighbors never touch. */
+.printed[data-characters="2"] {
+  font-size: min(1.1875rem, 0.64 * var(--string-gap));
+}
+
+.printed[data-characters="3"] {
+  font-size: min(1.1875rem, 0.58 * var(--string-gap));
+}
+
+/* High contrast mode drops backgrounds, which draw most of a chart. */
+@media (forced-colors: active) {
+  .drawing {
+    --color-page: Canvas;
+    --color-text: CanvasText;
+    --color-text-soft: CanvasText;
+    --color-string: CanvasText;
+    --color-fret: CanvasText;
+
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+
+  .drawing :is(.dot, .label) {
+    --color: CanvasText;
+  }
+
+  .dot:not([data-root]) {
+    background: Canvas;
+  }
+}
