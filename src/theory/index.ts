@@ -14,6 +14,7 @@ export { keyScales } from "./key-scales";
 export type { KeyScales } from "./key-scales";
 export { keyAlias, keyNotes, keysWithoutPages, listKeys } from "./keys";
 export type { Key } from "./keys";
+export { pageFor } from "./mention";
 export type { Mention } from "./mention";
 export type { NoteInContext } from "./notes";
 export { relatedKeys } from "./related-keys";

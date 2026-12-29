@@ -45,14 +45,14 @@ export function mentionScale(root: string, type: ScaleType): Mention<Scale> {
 export interface ScaleKey {
   key: Mention<Key>;
   /** True for a mode, whose key is on another root. Other scales use the key on their own. */
-  sharesNotes: boolean;
+  isParent: boolean;
 }
 
 /** The key a scale belongs to: a mode's parent key, or the key on the scale's own root. */
 export function scaleKey({ root, type }: Scale): ScaleKey {
   return {
-    key: mentionKey(noteAbove(root, type.key.root), type.key.mode),
-    sharesNotes: isMode(type),
+    key: mentionKey(noteAbove(root, type.key.root), type.key.type),
+    isParent: isMode(type),
   };
 }
 

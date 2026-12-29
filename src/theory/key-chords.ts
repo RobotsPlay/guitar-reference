@@ -1,7 +1,7 @@
 import type { ChordTypeSymbol } from "./chord-types";
 import { mentionChord, type Chord } from "./chords";
 import { noteAbove, type Interval } from "./intervals";
-import type { Key, KeyMode } from "./keys";
+import type { Key, KeyType } from "./keys";
 import type { Mention } from "./mention";
 
 export interface KeyChord {
@@ -19,7 +19,7 @@ export interface KeyChords {
 
 type ChordInAnyKey = [numeral: string, root: Interval, type: ChordTypeSymbol];
 
-const chordsInAnyKey: Record<KeyMode, Record<keyof KeyChords, readonly ChordInAnyKey[]>> = {
+const chordsInAnyKey: Record<KeyType, Record<keyof KeyChords, readonly ChordInAnyKey[]>> = {
   major: {
     triads: [
       ["I", "1", "major"],
@@ -70,12 +70,12 @@ const chordsInAnyKey: Record<KeyMode, Record<keyof KeyChords, readonly ChordInAn
 };
 
 /** The key's chords in order, each named to suit the key. */
-export function keyChords({ root, mode }: Key): KeyChords {
+export function keyChords({ root, type: keyType }: Key): KeyChords {
   const inThisKey = ([numeral, interval, type]: ChordInAnyKey): KeyChord => ({
     numeral,
     chord: mentionChord(noteAbove(root, interval), type),
   });
-  const { triads, sevenths, fromHarmonicMinor } = chordsInAnyKey[mode];
+  const { triads, sevenths, fromHarmonicMinor } = chordsInAnyKey[keyType];
 
   return {
     triads: triads.map(inThisKey),

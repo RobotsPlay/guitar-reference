@@ -3,20 +3,19 @@ import {
   keyScales,
   listKeys,
   listScales,
+  pageFor,
   scaleKey,
   scaleNotes,
   type Mention,
   type Scale,
 } from "@/theory";
-import { keyAnswers } from "../data/answer-table";
+import { publishedKeyNotes } from "../data/answer-table";
 import { distanceUp, intervalSize, pitchOf } from "../data/counting-rules";
 import { findKey } from "./find-key";
 import { findScale } from "./find-scale";
 
 const shown = ({ item, usual }: Mention<{ name: string }>) =>
   usual ? `${item.name} (${usual.name})` : item.name;
-
-const publishedNotes = (keyName: string) => keyAnswers.find(({ key }) => key === keyName)!.notes;
 
 /** How far each mode's parent key sits above the mode's root. */
 const parentKeys: Record<string, string> = {
@@ -53,8 +52,8 @@ describe("a key's scales", () => {
   });
 
   test("a major key's modes start on its own notes and share them all", () => {
-    for (const key of listKeys().filter(({ mode }) => mode === "major")) {
-      const notes = publishedNotes(key.name);
+    for (const key of listKeys().filter(({ type }) => type === "major")) {
+      const notes = publishedKeyNotes(key.name);
       const { modes } = keyScales(key);
       expect(modes.map(({ item }) => item.root)).toEqual([1, 2, 3, 4, 6].map((at) => notes[at]));
       for (const { item } of modes) {
@@ -100,23 +99,25 @@ describe("a scale's key", () => {
   test.each(listScales().map((scale) => ({ name: scale.name, scale })))(
     "$name leads to a key with its notes, or the one on its root",
     ({ scale }) => {
-      const { key, sharesNotes } = scaleKey(scale);
-      const page = key.usual ?? key.item;
+      const { key, isParent } = scaleKey(scale);
+      const page = pageFor(key);
       const notes = scaleNotes(scale);
       const parent = parentKeys[scale.type.name];
 
       expect(listKeys().map(({ name }) => name)).toContain(page.name);
-      expect(page.mode).toBe(key.item.mode);
+      expect(page.type).toBe(key.item.type);
       expect(pitchOf(page.root)).toBe(pitchOf(key.item.root));
-      expect(sharesNotes).toBe(parent !== undefined);
+      expect(isParent).toBe(parent !== undefined);
       if (parent) {
-        expect(key.item.mode).toBe("major");
+        expect(key.item.type).toBe("major");
         expect(distanceUp(scale.root, key.item.root)).toEqual(intervalSize(parent));
         const pitches = (names: string[]) => names.map(pitchOf).sort();
-        expect(pitches(notes.map(({ note }) => note))).toEqual(pitches(publishedNotes(page.name)));
+        expect(pitches(notes.map(({ note }) => note))).toEqual(
+          pitches(publishedKeyNotes(page.name)),
+        );
       } else {
         const third = notes.find(({ interval }) => interval.endsWith("3"))!.interval;
-        expect(key.item.mode).toBe(third === "3" ? "major" : "minor");
+        expect(key.item.type).toBe(third === "3" ? "major" : "minor");
         expect(key.item.root).toBe(scale.root);
       }
     },

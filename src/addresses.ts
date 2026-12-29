@@ -32,8 +32,8 @@ export function scaleAddress(scale: Scale): string {
 }
 
 /** The last part of a key's address, such as `f-sharp-major`. */
-export function keyAddressName({ root, mode }: Key): string {
-  return `${rootPart(root)}-${mode}`;
+export function keyAddressName({ root, type }: Key): string {
+  return `${rootPart(root)}-${type}`;
 }
 
 export function keyAddress(key: Key): string {

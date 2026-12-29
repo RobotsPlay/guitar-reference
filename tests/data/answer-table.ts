@@ -662,3 +662,9 @@ export const keyAnswers: KeyAnswer[] = [
     source: "https://en.wikipedia.org/wiki/B_minor",
   },
 ];
+
+export function publishedKeyNotes(name: string): string[] {
+  const answer = keyAnswers.find(({ key }) => key === name);
+  if (!answer) throw new Error(`No published signature for ${name}`);
+  return answer.notes;
+}

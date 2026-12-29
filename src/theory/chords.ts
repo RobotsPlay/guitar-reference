@@ -24,7 +24,7 @@ function newChord(root: string, type: ChordType): Chord {
     root,
     type,
     name: `${root}${type.symbolIsWord ? " " : ""}${type.symbol}`,
-    shortName: `${root}${type.shortSymbol ?? type.symbol}`,
+    shortName: `${root}${type.symbolIsWord ? type.shortSymbol : type.symbol}`,
   };
 }
 

@@ -9,7 +9,7 @@ import { PageTitle } from "@/components/page-title";
 import { ScaleName } from "@/components/scale-name";
 import { Section } from "@/components/section";
 import { keyInWords, scaleInWords } from "@/spoken-words";
-import { listScales, scaleAlias, scaleKey, scaleNotes, type Scale } from "@/theory";
+import { listScales, pageFor, scaleAlias, scaleKey, scaleNotes, type Scale } from "@/theory";
 
 // Every page is prebuilt. Any other address is not found.
 export const dynamicParams = false;
@@ -51,7 +51,7 @@ function titleDetail(scale: Scale) {
 export default async function ScalePage({ params }: PageProps<"/scales/[scale]">) {
   const scale = await findScale(params);
   const { howPlayed } = scale.type;
-  const { key, sharesNotes } = scaleKey(scale);
+  const { key, isParent } = scaleKey(scale);
 
   return (
     <>
@@ -68,12 +68,12 @@ export default async function ScalePage({ params }: PageProps<"/scales/[scale]">
       </Section>
       <Section heading="Its key">
         <p>
-          <Link href={keyAddress(key.usual ?? key.item)}>
+          <Link href={keyAddress(pageFor(key))}>
             <b>
               <MentionName mention={key} spoken={keyInWords} />
             </b>
           </Link>
-          {sharesNotes ? (
+          {isParent ? (
             <>
               , which has the same notes as <ScaleName scale={scale} />.
             </>

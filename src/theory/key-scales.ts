@@ -11,8 +11,8 @@ export interface KeyScales {
 }
 
 /** Every scale that belongs to the key, each named to suit it. */
-export function keyScales({ root, mode }: Key): KeyScales {
-  const types = scaleTypes.filter(({ key }) => key.mode === mode);
+export function keyScales({ root, type: keyType }: Key): KeyScales {
+  const types = scaleTypes.filter(({ key }) => key.type === keyType);
 
   return {
     onSameRoot: types.filter((type) => !isMode(type)).map((type) => mentionScale(root, type)),

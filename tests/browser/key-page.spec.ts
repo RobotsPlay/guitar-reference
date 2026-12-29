@@ -172,6 +172,20 @@ for (const address of ["f-double-sharp-major", "b-double-flat-major", "c-dorian"
   });
 }
 
+for (const width of [1024, 1199, 1200, 1280]) {
+  test(`the seven chords share a row at ${width}px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/keys/c-major");
+    const tops = await part(page, "Chords in the key")
+      .getByRole("list")
+      .first()
+      .getByRole("link")
+      .evaluateAll((boxes) => boxes.map((box) => box.getBoundingClientRect().top));
+    expect(tops).toHaveLength(7);
+    expect(new Set(tops).size).toBe(1);
+  });
+}
+
 for (const width of [360, 768, 1024, 1280]) {
   test(`every chord name fits its box at ${width}px wide`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

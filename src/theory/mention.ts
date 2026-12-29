@@ -20,3 +20,8 @@ export function mention<Item extends { root: string; name: string }>(
   if (!usual) throw new Error(`${item.name} has no page under any name`);
   return { item, usual };
 }
+
+/** Whichever of the two names has a page. */
+export function pageFor<Item>({ item, usual }: Mention<Item>): Item {
+  return usual ?? item;
+}

@@ -18,6 +18,7 @@ import {
   keyNotes,
   keyScales,
   listKeys,
+  pageFor,
   relatedKeys,
   type Key,
   type Mention,
@@ -69,7 +70,7 @@ const relationships: Record<RelatedKey["relationship"], string> = {
 
 function scaleRow(scale: Mention<Scale>) {
   return {
-    href: scaleAddress(scale.usual ?? scale.item),
+    href: scaleAddress(pageFor(scale)),
     text: <MentionName mention={scale} spoken={scaleInWords} />,
   };
 }
@@ -113,7 +114,7 @@ export default async function KeyPage({ params }: PageProps<"/keys/[key]">) {
             <Section heading="Related keys">
               <LinkRows
                 rows={relatedKeys(key).map(({ relationship, key: related }) => ({
-                  href: keyAddress(related.usual ?? related.item),
+                  href: keyAddress(pageFor(related)),
                   text: <MentionName mention={related} spoken={keyInWords} />,
                   detail: relationships[relationship],
                 }))}

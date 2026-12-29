@@ -1,4 +1,5 @@
-@media (min-width: 64em) {
+/* Wide enough for a key's seven chords to share a row beside the column. */
+@media (min-width: 75em) {
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 22rem;

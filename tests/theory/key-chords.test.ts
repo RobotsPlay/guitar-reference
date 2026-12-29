@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { chordNotes, keyChords, listChords, listKeys, type KeyChord } from "@/theory";
-import { keyAnswers } from "../data/answer-table";
+import { chordNotes, keyChords, listChords, listKeys, pageFor, type KeyChord } from "@/theory";
+import { publishedKeyNotes } from "../data/answer-table";
 import { distanceUp, pitchOf } from "../data/counting-rules";
 import { findKey } from "./find-key";
 
@@ -8,8 +8,6 @@ const named = (chords: KeyChord[]) =>
   chords.map(({ numeral, chord: { item, usual } }) =>
     [numeral, item.shortName, ...(usual ? [`(${usual.shortName})`] : [])].join(" "),
   );
-
-const publishedNotes = (keyName: string) => keyAnswers.find(({ key }) => key === keyName)!.notes;
 
 /** Every other note of the key, starting from one of them. */
 const stack = (notes: string[], from: number, size: number) =>
@@ -51,7 +49,7 @@ describe("a key's chords", () => {
   });
 
   test.each(namedKeys)("$name stacks its own notes in thirds", ({ name, key }) => {
-    const notes = publishedNotes(name);
+    const notes = publishedKeyNotes(name);
     const { triads, sevenths } = keyChords(key);
     expect(triads.map(spelled)).toEqual(notes.map((_, degree) => stack(notes, degree, 3)));
     expect(sevenths.map(spelled)).toEqual(notes.map((_, degree) => stack(notes, degree, 4)));
@@ -59,9 +57,9 @@ describe("a key's chords", () => {
 
   test.each(namedKeys)("$name takes chords from harmonic minor only if minor", ({ name, key }) => {
     const { fromHarmonicMinor } = keyChords(key);
-    if (key.mode === "major") return expect(fromHarmonicMinor).toEqual([]);
+    if (key.type === "major") return expect(fromHarmonicMinor).toEqual([]);
 
-    const notes = publishedNotes(name);
+    const notes = publishedKeyNotes(name);
     const raisedSeventh = spelled(fromHarmonicMinor[2]!)[0]!;
     // Half a step below the root, on the letter before it.
     expect(distanceUp(raisedSeventh, key.root)).toEqual({ halfSteps: 1, letters: 1 });
@@ -107,7 +105,7 @@ describe("a key's chords", () => {
     for (const key of listKeys()) {
       const { triads, sevenths, fromHarmonicMinor } = keyChords(key);
       for (const { chord } of [...triads, ...sevenths, ...fromHarmonicMinor]) {
-        const page = chord.usual ?? chord.item;
+        const page = pageFor(chord);
         expect(listChords().map(({ name }) => name)).toContain(page.name);
         expect(page.type).toBe(chord.item.type);
         expect(pitchOf(page.root)).toBe(pitchOf(chord.item.root));

@@ -64,8 +64,8 @@ export function scaleInWords({ root, type }: Scale): string {
 }
 
 /** Such as "C sharp minor" for C# minor. */
-export function keyInWords({ root, mode }: Key): string {
-  return `${noteInWords(root)} ${mode}`;
+export function keyInWords({ root, type }: Key): string {
+  return `${noteInWords(root)} ${type}`;
 }
 
 /** Only the number, such as "seven" for viiø7. The chord's name says the rest. */
