@@ -1,4 +1,5 @@
-import type { Chord, Interval } from "@/theory";
+import type { ChartLabel } from "@/chart-label";
+import type { Chord, ChordShape, Interval, PlayedNote } from "@/theory";
 
 /** Words for screen readers, which skip or misread symbols such as # and b. */
 
@@ -42,4 +43,28 @@ export function intervalInWords(interval: Interval): string {
 /** Such as "C sharp minor 7th" for C#m7. */
 export function chordInWords({ root, type }: Chord): string {
   return `${noteInWords(root)} ${type.name.toLowerCase()}`;
+}
+
+/**
+ * A chord chart line by line: its barres, then every string from low to high, such as
+ * "A string, fret 3, finger 3". The last part follows the chosen label.
+ */
+export function shapeInWords({ strings, barres }: ChordShape, label: ChartLabel): string[] {
+  const stringName = (string: number) => `${strings[string]!.name} string`;
+
+  const barreLines = barres.map(({ fret, finger, from, to }) => {
+    const barre = `Barre at fret ${fret}, ${stringName(from)} to ${stringName(to)}`;
+    return label === "fingers" ? `${barre}, finger ${finger}` : barre;
+  });
+  const stringLines = strings.map(({ played }, string) =>
+    [stringName(string), ...(played ? playedInWords(played, label) : ["not played"])].join(", "),
+  );
+  return [...barreLines, ...stringLines];
+}
+
+function playedInWords({ fret, finger, note, interval }: PlayedNote, label: ChartLabel) {
+  const position = fret === 0 ? "open" : `fret ${fret}`;
+  if (label === "notes") return [position, noteInWords(note)];
+  if (label === "intervals") return [position, intervalInWords(interval)];
+  return finger ? [position, `finger ${finger}`] : [position];
 }

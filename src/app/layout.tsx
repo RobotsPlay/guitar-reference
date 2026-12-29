@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Zilla_Slab } from "next/font/google";
 import type { ReactNode } from "react";
+import { defaultChartLabel, restoreChartLabelScript } from "@/chart-label";
 import { SiteHeader } from "@/components/site-header";
 import "@/styles/variables.css";
 import "@/styles/base.css";
@@ -28,7 +29,16 @@ export const viewport: Viewport = { colorScheme: "light dark" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${zillaSlab.variable} ${atkinsonHyperlegible.variable}`}>
+    // The script changes the label before React starts, so a mismatch there is expected.
+    <html
+      lang="en"
+      className={`${zillaSlab.variable} ${atkinsonHyperlegible.variable}`}
+      data-chart-label={defaultChartLabel}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreChartLabelScript }} />
+      </head>
       <body>
         <SiteHeader />
         <main>{children}</main>

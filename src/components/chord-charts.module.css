@@ -1,0 +1,26 @@
+.section {
+  padding: 0.625rem var(--page-gutter) 1.75rem;
+}
+
+.heading {
+  composes: spoken from "./spoken-text.module.css";
+}
+
+/* Two across on a phone, up to four on a laptop, and one when text is enlarged a lot. */
+.charts {
+  --column-gap: 0.875rem;
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(8rem, (100% - 3 * var(--column-gap)) / 4), 1fr)
+  );
+  gap: 1.625rem var(--column-gap);
+  margin-top: 1.25rem;
+}
+
+.hint {
+  margin-top: 1rem;
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+}

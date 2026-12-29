@@ -1,0 +1,9 @@
+.version {
+  display: none;
+}
+
+:global([data-chart-label="fingers"]) .version[data-under-label="fingers"],
+:global([data-chart-label="notes"]) .version[data-under-label="notes"],
+:global([data-chart-label="intervals"]) .version[data-under-label="intervals"] {
+  display: block;
+}

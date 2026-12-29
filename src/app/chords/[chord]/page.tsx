@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { chordAddress, chordAddressName } from "@/addresses";
+import { ChordCharts } from "@/components/chord-charts";
 import { ChordName } from "@/components/chord-name";
 import { NoteList } from "@/components/note-list";
 import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
 import { chordInWords } from "@/spoken-words";
-import { chordAlias, chordNotes, listChords, type Chord } from "@/theory";
+import { chordAlias, chordNotes, chordShapes, listChords, type Chord } from "@/theory";
 
 // Every page is prebuilt. Any other address is not found.
 export const dynamicParams = false;
@@ -49,12 +50,14 @@ function titleDetail(chord: Chord) {
 
 export default async function ChordPage({ params }: PageProps<"/chords/[chord]">) {
   const chord = await findChord(params);
+  const shapes = chordShapes(chord);
 
   return (
     <>
       <PageTitle detail={titleDetail(chord)}>
         <ChordName chord={chord} />
       </PageTitle>
+      {shapes.length > 0 && <ChordCharts shapes={shapes} />}
       <Section heading="Notes">
         <NoteList notes={chordNotes(chord)} />
       </Section>
