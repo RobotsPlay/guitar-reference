@@ -4,13 +4,12 @@ import type { StoredChordShapes } from "../tuning";
 const x = null;
 
 const rootLowest = "Low E string muted, so that the root is the lowest note.";
+const listedTwice = "Listed twice. Fingers 2-1-3 kept, 3-2-4 dropped.";
 const lowTwo = "Low E and A strings muted, so that the root is the lowest note.";
 
 /**
  * Copied from chords-db (https://github.com/tombatossals/chords-db) at commit df06fa7, under the
  * MIT licence in public/third-party-notices.txt, then corrected. Frets count from the nut.
- *
- * Dropped: a second G major 3 2 0 0 0 3, the same shape with other fingers.
  */
 export const chordShapes: readonly StoredChordShapes[] = [
   {
@@ -78,7 +77,7 @@ export const chordShapes: readonly StoredChordShapes[] = [
     root: "G",
     type: "major",
     shapes: [
-      { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
+      { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3], change: listedTwice },
       { frets: [3, 5, 5, 4, 3, 3], fingers: [1, 3, 4, 2, 1, 1] },
       { frets: [x, x, 5, 7, 8, 7], fingers: [0, 0, 1, 2, 4, 3] },
       { frets: [x, 10, 9, 7, 8, 7], fingers: [0, 4, 3, 1, 2, 1], change: rootLowest },

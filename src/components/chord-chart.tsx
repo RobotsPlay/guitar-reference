@@ -31,18 +31,13 @@ function printedLabel({ finger, note, interval }: PlayedNote, label: ChartLabel)
   return interval === "1" ? "R" : interval;
 }
 
-interface ChordChartProps {
-  shape: ChordShape;
-  isUsual: boolean;
-}
-
 /** One way to play a chord, as a drawing and as text for screen readers, under every label. */
-export function ChordChart({ shape, isUsual }: ChordChartProps) {
+export function ChordChart({ shape }: { shape: ChordShape }) {
   const captionId = useId();
 
   return (
     <figure className={styles.chart} aria-labelledby={captionId}>
-      <Caption id={captionId} shape={shape} isUsual={isUsual} />
+      <Caption id={captionId} shape={shape} />
       <div className={styles.text} data-part="text">
         <ByChartLabel>
           {(label) => (
@@ -59,8 +54,8 @@ export function ChordChart({ shape, isUsual }: ChordChartProps) {
   );
 }
 
-function Caption({ id, shape, isUsual }: ChordChartProps & { id: string }) {
-  const { bassNote, lowestFret } = shape;
+function Caption({ id, shape }: { id: string; shape: ChordShape }) {
+  const { isUsual, bassNote, lowestFret } = shape;
 
   return (
     <figcaption className={styles.caption} id={id}>

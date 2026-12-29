@@ -63,8 +63,8 @@ export function shapeInWords({ strings, barres }: ChordShape, label: ChartLabel)
 }
 
 function playedInWords({ fret, finger, note, interval }: PlayedNote, label: ChartLabel) {
-  const position = fret === 0 ? "open" : `fret ${fret}`;
-  if (label === "notes") return [position, noteInWords(note)];
-  if (label === "intervals") return [position, intervalInWords(interval)];
-  return finger ? [position, `finger ${finger}`] : [position];
+  const place = fret === 0 ? "open" : `fret ${fret}`;
+  if (label === "notes") return [place, noteInWords(note)];
+  if (label === "intervals") return [place, intervalInWords(interval)];
+  return finger ? [place, `finger ${finger}`] : [place];
 }

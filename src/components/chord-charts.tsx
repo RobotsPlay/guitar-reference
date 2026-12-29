@@ -24,7 +24,7 @@ export function ChordCharts({ shapes }: { shapes: ChordShape[] }) {
       <ChartLabelSwitch />
       <div className={styles.charts}>
         {shapes.map((shape, place) => (
-          <ChordChart key={place} shape={shape} isUsual={place === 0} />
+          <ChordChart key={place} shape={shape} />
         ))}
       </div>
       <div className={styles.hint}>

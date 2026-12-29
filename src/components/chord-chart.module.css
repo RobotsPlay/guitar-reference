@@ -34,7 +34,8 @@
 }
 
 /*
- * Drawn to fit its column, not scaled: only the spacing and the dots follow the column's width.
+ * Drawn to fit its column, not scaled: spacing, dots and labels follow the column's
+ * width, while lines and outlines keep their thickness.
  * Everything is placed from the string gap. Across, a drawing is five gaps, plus a dot and its
  * barre outline on each side (0.72 of a gap and 12px), plus 22px for the starting fret.
  */

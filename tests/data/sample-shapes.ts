@@ -1,6 +1,7 @@
 /**
- * The shapes John approved for ticket 05, written from the plan: frets from the low E string to
- * the high E string, in the order the page shows them. Bass is given where the root isn't lowest.
+ * Every shape of the sample chords, copied out by hand from chords-db with the agreed corrections,
+ * in the order the page should show them. Frets run from the low E string to the high E string.
+ * Bass is given where the root isn't lowest.
  */
 export const sampleShapes: { chord: string; shapes: { frets: string; bass?: string }[] }[] = [
   {

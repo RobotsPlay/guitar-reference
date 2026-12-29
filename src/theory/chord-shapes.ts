@@ -30,6 +30,8 @@ export interface Barre {
 }
 
 export interface ChordShape {
+  /** The shape most players would reach for first. Each chord has one. */
+  isUsual: boolean;
   /** Lowest string first. */
   strings: ShapeString[];
   /** From the lowest fret up. */
@@ -47,15 +49,16 @@ export function chordShapes(chord: Chord, tuning: Tuning = standard): ChordShape
   );
   const shapes = stored?.shapes.map((shape) => buildShape(chord, tuning, shape)) ?? [];
 
-  // The usual shape is the root-lowest one nearest the nut, so sorting puts it first.
-  return shapes.sort(
+  shapes.sort(
     (one, other) =>
       Number(one.bassNote !== undefined) - Number(other.bassNote !== undefined) ||
       one.lowestFret - other.lowestFret,
   );
+  // The usual shape is the root-lowest one nearest the nut, so sorting has put it first.
+  return shapes.map((shape, place) => ({ ...shape, isUsual: place === 0 }));
 }
 
-function buildShape(chord: Chord, tuning: Tuning, { frets, fingers }: StoredShape): ChordShape {
+function buildShape(chord: Chord, tuning: Tuning, { frets, fingers }: StoredShape) {
   const names = stringNames(tuning);
   const notes = chordNotes(chord);
 

@@ -7,11 +7,9 @@ import { noteOnString } from "../data/string-reader";
 import { findChord } from "../theory/find-chord";
 import { labels, readCaption, readDrawing, readLines, renderFigures } from "./read-chart";
 
-const render = (shape: ChordShape, isUsual = false) =>
-  renderFigures(<ChordChart shape={shape} isUsual={isUsual} />)[0]!;
+const render = (shape: ChordShape) => renderFigures(<ChordChart shape={shape} />)[0]!;
 
-const chart = (chord: string, place: number) =>
-  render(chordShapes(findChord(chord))[place]!, place === 0);
+const chart = (chord: string, place: number) => render(chordShapes(findChord(chord))[place]!);
 
 const stringNames = ["low E", "A", "D", "G", "B", "high E"];
 
@@ -136,8 +134,8 @@ test("every sample chart is read, under all three labels", () => {
   expect(everyChart).toHaveLength(37 * 3);
 });
 
-describe.each(everyChart)("$name chart $place under $label", ({ chord, shape, place, label }) => {
-  const figure = render(shape, place === 0);
+describe.each(everyChart)("$name chart $place under $label", ({ chord, shape, label }) => {
+  const figure = render(shape);
   const drawing = readDrawing(figure, label);
   const answer = chordAnswers.find(({ type }) => type === chord.type.symbol)!;
 
@@ -174,14 +172,14 @@ describe.each(everyChart)("$name chart $place under $label", ({ chord, shape, pl
     const strings = drawing.strings.map(({ fret, label: printed }, string) => {
       const name = `${stringNames[string]} string`;
       if (fret === null) return `${name}, not played`;
-      const position = fret === 0 ? "open" : `fret ${fret}`;
-      if (!printed) return `${name}, ${position}`;
+      const where = fret === 0 ? "open" : `fret ${fret}`;
+      if (!printed) return `${name}, ${where}`;
       const words = {
         fingers: `finger ${printed}`,
         notes: noteWords(printed),
         intervals: intervalWords[printed],
       }[label];
-      return `${name}, ${position}, ${words}`;
+      return `${name}, ${where}, ${words}`;
     });
     expect(readLines(figure, label)).toEqual([...barres, ...strings]);
   });
