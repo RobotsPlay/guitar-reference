@@ -3,13 +3,16 @@ import { Note } from "tonal";
 /** Our interval labels, matched to Tonal's names for them. */
 const tonalNames = {
   "1": "1P",
+  b2: "2m",
   "2": "2M",
   b3: "3m",
   "3": "3M",
   "4": "4P",
+  "#4": "4A",
   b5: "5d",
   "5": "5P",
   "#5": "5A",
+  b6: "6m",
   "6": "6M",
   bb7: "7d",
   b7: "7m",

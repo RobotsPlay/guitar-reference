@@ -3,6 +3,7 @@ import type { ChartLabel } from "@/chart-label";
 import { ByChartLabel } from "@/components/by-chart-label";
 import { ChartLabelSwitch } from "@/components/chart-label-switch";
 import { ChordChart } from "@/components/chord-chart";
+import { Hint } from "@/components/hint";
 import type { ChordShape } from "@/theory";
 import styles from "./chord-charts.module.css";
 
@@ -27,9 +28,9 @@ export function ChordCharts({ shapes }: { shapes: ChordShape[] }) {
           <ChordChart key={place} shape={shape} />
         ))}
       </div>
-      <div className={styles.hint}>
+      <Hint>
         <ByChartLabel>{(label) => `${hints[label]} Solid dots are roots.`}</ByChartLabel>
-      </div>
+      </Hint>
     </section>
   );
 }

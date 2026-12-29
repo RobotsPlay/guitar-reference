@@ -1,5 +1,5 @@
 import type { ChartLabel } from "@/chart-label";
-import type { Chord, ChordShape, Interval, PlayedNote } from "@/theory";
+import type { Chord, ChordShape, Interval, PlayedNote, Scale } from "@/theory";
 
 /** Words for screen readers, which skip or misread symbols such as # and b. */
 
@@ -13,13 +13,16 @@ const accidentalWords: Record<string, string> = {
 
 const intervalWords: Record<Interval, string> = {
   "1": "Root",
+  b2: "flat second",
   "2": "second",
   b3: "flat third",
   "3": "third",
   "4": "fourth",
+  "#4": "sharp fourth",
   b5: "flat fifth",
   "5": "fifth",
   "#5": "sharp fifth",
+  b6: "flat sixth",
   "6": "sixth",
   bb7: "double flat seventh",
   b7: "flat seventh",
@@ -43,6 +46,11 @@ export function intervalInWords(interval: Interval): string {
 /** Such as "C sharp minor 7th" for C#m7. */
 export function chordInWords({ root, type }: Chord): string {
   return `${noteInWords(root)} ${type.name.toLowerCase()}`;
+}
+
+/** Such as "C sharp Dorian" for C# Dorian. */
+export function scaleInWords({ root, type }: Scale): string {
+  return `${noteInWords(root)} ${type.name}`;
 }
 
 /**

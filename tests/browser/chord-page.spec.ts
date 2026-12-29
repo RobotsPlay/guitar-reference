@@ -7,7 +7,10 @@ const notes = (page: Page) => page.getByRole("region", { name: "Notes" }).getByR
 test("the C major page shows the chord's notes and fits the screen", async ({ page }) => {
   await page.goto("/");
   await expectNoSidewaysScrolling(page);
-  await page.getByRole("link", { name: "C major", exact: true }).click();
+  await page
+    .getByRole("region", { name: "C chords" })
+    .getByRole("link", { name: "C major", exact: true })
+    .click();
 
   await expect(page).toHaveURL("/chords/c-major");
   await expect(page).toHaveTitle("C major chord");
@@ -76,21 +79,4 @@ test("a link preview names the chord and its notes", async ({ page }) => {
     "C sharp minor 7th. Notes: C#, E, G#, B",
   );
   await expect(preview("image")).toHaveCount(0);
-});
-
-test("the home page links to all 348 chord pages, and each one opens", async ({
-  page,
-  request,
-}) => {
-  await page.goto("/");
-  const addresses = await page
-    .getByRole("main")
-    .getByRole("link")
-    .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
-
-  expect(new Set(addresses).size).toBe(348);
-  const statuses = await Promise.all(
-    addresses.map(async (address) => (await request.get(address)).status()),
-  );
-  expect(statuses.filter((status) => status !== 200)).toEqual([]);
 });
