@@ -1,32 +1,50 @@
-import { chordAddress } from "@/addresses";
+import { chordAddress, scaleAddress } from "@/addresses";
 import { ChordName } from "@/components/chord-name";
 import { LinkList } from "@/components/link-list";
 import { PageTitle } from "@/components/page-title";
+import { ScaleName } from "@/components/scale-name";
 import { Section } from "@/components/section";
 import { SpokenText } from "@/components/spoken-text";
 import { noteInWords } from "@/spoken-words";
-import { listChords } from "@/theory";
+import { listChords, listScales } from "@/theory";
 
 /** A placeholder that links to every page built so far. The lookup screen replaces it. */
 export default function HomePage() {
-  const chordsByRoot = Map.groupBy(listChords(), ({ root }) => root);
+  const scalesByRoot = Map.groupBy(listScales(), ({ root }) => root);
+  const groups = [...Map.groupBy(listChords(), ({ root }) => root)].flatMap(([root, chords]) => [
+    {
+      root,
+      kind: "chords",
+      links: chords.map((chord) => ({
+        href: chordAddress(chord),
+        text: <ChordName chord={chord} />,
+      })),
+    },
+    {
+      root,
+      kind: "scales",
+      links: (scalesByRoot.get(root) ?? []).map((scale) => ({
+        href: scaleAddress(scale),
+        text: <ScaleName scale={scale} />,
+      })),
+    },
+  ]);
 
   return (
     <>
       <PageTitle>What do you want to play?</PageTitle>
-      {[...chordsByRoot].map(([root, chords]) => (
-        <Section
-          key={root}
-          heading={<SpokenText shown={`${root} chords`} spoken={`${noteInWords(root)} chords`} />}
-        >
-          <LinkList
-            links={chords.map((chord) => ({
-              href: chordAddress(chord),
-              text: <ChordName chord={chord} />,
-            }))}
-          />
-        </Section>
-      ))}
+      {groups
+        .filter(({ links }) => links.length > 0)
+        .map(({ root, kind, links }) => (
+          <Section
+            key={`${root} ${kind}`}
+            heading={
+              <SpokenText shown={`${root} ${kind}`} spoken={`${noteInWords(root)} ${kind}`} />
+            }
+          >
+            <LinkList links={links} />
+          </Section>
+        ))}
     </>
   );
 }

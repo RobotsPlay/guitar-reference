@@ -1,4 +1,12 @@
-import type { Chord } from "@/theory";
+import type { Chord, Scale } from "@/theory";
+
+/** A root in an address, with sharps and flats as words, such as `f-sharp`. */
+function rootPart(root: string): string {
+  return root
+    .toLowerCase()
+    .replace("#", "-sharp")
+    .replace(/(?<=.)b/, "-flat");
+}
 
 /**
  * The last part of a chord's address, such as `am7`, `c-major` or `f-sharp-maj7`. A hyphen
@@ -6,14 +14,19 @@ import type { Chord } from "@/theory";
  * a word.
  */
 export function chordAddressName({ root, type }: Chord): string {
-  const rootPart = root
-    .toLowerCase()
-    .replace("#", "-sharp")
-    .replace(/(?<=.)b/, "-flat");
   const separator = root.length > 1 || type.symbolIsWord ? "-" : "";
-  return `${rootPart}${separator}${type.addressPart}`;
+  return `${rootPart(root)}${separator}${type.addressPart}`;
 }
 
 export function chordAddress(chord: Chord): string {
   return `/chords/${chordAddressName(chord)}`;
+}
+
+/** The last part of a scale's address, such as `a-dorian` or `c-sharp-natural-minor`. */
+export function scaleAddressName({ root, type }: Scale): string {
+  return `${rootPart(root)}-${type.addressPart}`;
+}
+
+export function scaleAddress(scale: Scale): string {
+  return `/scales/${scaleAddressName(scale)}`;
 }

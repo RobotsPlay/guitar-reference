@@ -18,9 +18,3 @@
   gap: 1.625rem var(--column-gap);
   margin-top: 1.25rem;
 }
-
-.hint {
-  margin-top: 1rem;
-  color: var(--color-text-soft);
-  font-size: 0.875rem;
-}

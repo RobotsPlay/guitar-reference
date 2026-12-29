@@ -4,13 +4,16 @@
  */
 const intervalSizes: Record<string, { halfSteps: number; letters: number }> = {
   "1": { halfSteps: 0, letters: 0 },
+  b2: { halfSteps: 1, letters: 1 },
   "2": { halfSteps: 2, letters: 1 },
   b3: { halfSteps: 3, letters: 2 },
   "3": { halfSteps: 4, letters: 2 },
   "4": { halfSteps: 5, letters: 3 },
+  "#4": { halfSteps: 6, letters: 3 },
   b5: { halfSteps: 6, letters: 4 },
   "5": { halfSteps: 7, letters: 4 },
   "#5": { halfSteps: 8, letters: 4 },
+  b6: { halfSteps: 8, letters: 5 },
   "6": { halfSteps: 9, letters: 5 },
   bb7: { halfSteps: 9, letters: 6 },
   b7: { halfSteps: 10, letters: 6 },

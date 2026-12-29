@@ -2,11 +2,11 @@ import type { CSSProperties } from "react";
 import { SpokenText } from "@/components/spoken-text";
 import { intervalColors } from "@/interval-colors";
 import { intervalInWords, noteInWords } from "@/spoken-words";
-import type { ChordNote } from "@/theory";
+import type { NoteInContext } from "@/theory";
 import styles from "./note-list.module.css";
 
 /** Read aloud with a pause between note and interval, as in "E flat, flat third". */
-export function NoteList({ notes }: { notes: ChordNote[] }) {
+export function NoteList({ notes }: { notes: NoteInContext[] }) {
   return (
     <ul className={styles.list} role="list">
       {notes.map(({ note, simpleNote, interval }) => (

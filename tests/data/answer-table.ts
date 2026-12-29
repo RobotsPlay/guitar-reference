@@ -1,12 +1,19 @@
 /**
  * Notes copied from published references, never from the app or from Tonal.
- * Every entry names its source, which prints that chord's notes with this spelling.
+ * Every entry names its source, which prints that chord's or scale's notes with this spelling.
  *
- * All 20 chord types are here, and every chord with a double sharp or flat under the name the
- * picker opens. The counting rules cover the rest.
+ * All 20 chord types and 12 scale types are here, and every chord and scale with a double sharp
+ * or flat under the name the picker opens. The counting rules cover the rest.
  */
 export interface ChordAnswer {
   chord: string;
+  type: string;
+  notes: { note: string; interval: string }[];
+  source: string;
+}
+
+export interface ScaleAnswer {
+  scale: string;
   type: string;
   notes: { note: string; interval: string }[];
   source: string;
@@ -295,5 +302,171 @@ export const chordAnswers: ChordAnswer[] = [
       { note: "C##", interval: "#9" },
     ],
     source: "https://www.fachords.com/guitar-chord/b/7-sharp-9",
+  },
+];
+
+export const scaleAnswers: ScaleAnswer[] = [
+  {
+    scale: "C major",
+    type: "major",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "D", interval: "2" },
+      { note: "E", interval: "3" },
+      { note: "F", interval: "4" },
+      { note: "G", interval: "5" },
+      { note: "A", interval: "6" },
+      { note: "B", interval: "7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-major",
+  },
+  {
+    scale: "C Dorian",
+    type: "Dorian",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "D", interval: "2" },
+      { note: "Eb", interval: "b3" },
+      { note: "F", interval: "4" },
+      { note: "G", interval: "5" },
+      { note: "A", interval: "6" },
+      { note: "Bb", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-dorian",
+  },
+  {
+    scale: "C Phrygian",
+    type: "Phrygian",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "Db", interval: "b2" },
+      { note: "Eb", interval: "b3" },
+      { note: "F", interval: "4" },
+      { note: "G", interval: "5" },
+      { note: "Ab", interval: "b6" },
+      { note: "Bb", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-phrygian",
+  },
+  {
+    scale: "C Lydian",
+    type: "Lydian",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "D", interval: "2" },
+      { note: "E", interval: "3" },
+      { note: "F#", interval: "#4" },
+      { note: "G", interval: "5" },
+      { note: "A", interval: "6" },
+      { note: "B", interval: "7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-lydian",
+  },
+  {
+    scale: "C Mixolydian",
+    type: "Mixolydian",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "D", interval: "2" },
+      { note: "E", interval: "3" },
+      { note: "F", interval: "4" },
+      { note: "G", interval: "5" },
+      { note: "A", interval: "6" },
+      { note: "Bb", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-mixolydian",
+  },
+  {
+    scale: "C natural minor",
+    type: "natural minor",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "D", interval: "2" },
+      { note: "Eb", interval: "b3" },
+      { note: "F", interval: "4" },
+      { note: "G", interval: "5" },
+      { note: "Ab", interval: "b6" },
+      { note: "Bb", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-natural-minor",
+  },
+  {
+    scale: "Eb Locrian",
+    type: "Locrian",
+    notes: [
+      { note: "Eb", interval: "1" },
+      { note: "Fb", interval: "b2" },
+      { note: "Gb", interval: "b3" },
+      { note: "Ab", interval: "4" },
+      { note: "Bbb", interval: "b5" },
+      { note: "Cb", interval: "b6" },
+      { note: "Db", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/e-flat-locrian",
+  },
+  {
+    scale: "C major pentatonic",
+    type: "major pentatonic",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "D", interval: "2" },
+      { note: "E", interval: "3" },
+      { note: "G", interval: "5" },
+      { note: "A", interval: "6" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-major-pentatonic",
+  },
+  {
+    scale: "C minor pentatonic",
+    type: "minor pentatonic",
+    notes: [
+      { note: "C", interval: "1" },
+      { note: "Eb", interval: "b3" },
+      { note: "F", interval: "4" },
+      { note: "G", interval: "5" },
+      { note: "Bb", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/c-minor-pentatonic",
+  },
+  {
+    scale: "Eb blues",
+    type: "blues",
+    notes: [
+      { note: "Eb", interval: "1" },
+      { note: "Gb", interval: "b3" },
+      { note: "Ab", interval: "4" },
+      { note: "Bbb", interval: "b5" },
+      { note: "Bb", interval: "5" },
+      { note: "Db", interval: "b7" },
+    ],
+    source: "https://www.musicca.com/dictionary/scales/e-flat-blues",
+  },
+  {
+    scale: "G# harmonic minor",
+    type: "harmonic minor",
+    notes: [
+      { note: "G#", interval: "1" },
+      { note: "A#", interval: "2" },
+      { note: "B", interval: "b3" },
+      { note: "C#", interval: "4" },
+      { note: "D#", interval: "5" },
+      { note: "E", interval: "b6" },
+      { note: "F##", interval: "7" },
+    ],
+    source: "https://pulse.berklee.edu/scales/g-sharp-harmonic-minor-scale.html",
+  },
+  {
+    scale: "G# melodic minor",
+    type: "melodic minor",
+    notes: [
+      { note: "G#", interval: "1" },
+      { note: "A#", interval: "2" },
+      { note: "B", interval: "b3" },
+      { note: "C#", interval: "4" },
+      { note: "D#", interval: "5" },
+      { note: "E#", interval: "6" },
+      { note: "F##", interval: "7" },
+    ],
+    source: "https://muted.io/g-sharp-minor-scale/",
   },
 ];
