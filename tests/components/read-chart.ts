@@ -1,5 +1,5 @@
 import { JSDOM } from "jsdom";
-import type { ReactElement } from "react";
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 /** Reads a finished chart back off its HTML, as a guitarist or a screen reader user would. */
@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 export type Label = "fingers" | "notes" | "intervals";
 export const labels: Label[] = ["fingers", "notes", "intervals"];
 
-export function renderFigures(element: ReactElement): Element[] {
+export function renderFigures(element: ReactNode): Element[] {
   const { document } = new JSDOM(renderToStaticMarkup(element)).window;
   return [...document.querySelectorAll("figure")];
 }

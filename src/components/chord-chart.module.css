@@ -193,9 +193,12 @@
   background: var(--color);
 }
 
-/* Longer labels are set smaller, so that neighbors never touch. */
+/*
+ * Longer labels are set smaller, so that neighbors never touch. The widest with two characters,
+ * G#, is just over 1.5 times as wide as its font size.
+ */
 .printed[data-characters="2"] {
-  font-size: min(1.1875rem, 0.64 * var(--string-gap));
+  font-size: min(1.1875rem, (var(--string-gap) - 1px) / 1.52);
 }
 
 .printed[data-characters="3"] {

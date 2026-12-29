@@ -50,14 +50,13 @@ function titleDetail(chord: Chord) {
 
 export default async function ChordPage({ params }: PageProps<"/chords/[chord]">) {
   const chord = await findChord(params);
-  const shapes = chordShapes(chord);
 
   return (
     <>
       <PageTitle detail={titleDetail(chord)}>
         <ChordName chord={chord} />
       </PageTitle>
-      {shapes.length > 0 && <ChordCharts shapes={shapes} />}
+      <ChordCharts shapes={chordShapes(chord)} />
       <Section heading="Notes">
         <NoteList notes={chordNotes(chord)} />
       </Section>

@@ -41,6 +41,13 @@ export function simpleName(note: string): string | undefined {
   return Math.abs(Note.get(note).alt) > 1 ? Note.simplify(note) : undefined;
 }
 
+/** How high a note with its octave sounds, such as E2, counted in half steps. */
+export function heightOf(note: string): number {
+  const height = Note.midi(note);
+  if (height === null) throw new Error(`"${note}" has no octave`);
+  return height;
+}
+
 /** The note's place among the 12 pitches, counting up from C. */
 export function pitchOf(note: string): number {
   return Note.chroma(note);
