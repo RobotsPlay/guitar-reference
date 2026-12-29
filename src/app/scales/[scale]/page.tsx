@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { scaleAddress, scaleAddressName } from "@/addresses";
+import { keyAddress, scaleAddress, scaleAddressName } from "@/addresses";
 import { Hint } from "@/components/hint";
+import { MentionName } from "@/components/mention-name";
 import { NoteList } from "@/components/note-list";
 import { PageTitle } from "@/components/page-title";
 import { ScaleName } from "@/components/scale-name";
 import { Section } from "@/components/section";
-import { scaleInWords } from "@/spoken-words";
-import { listScales, scaleAlias, scaleNotes, type Scale } from "@/theory";
+import { keyInWords, scaleInWords } from "@/spoken-words";
+import { listScales, pageFor, scaleAlias, scaleKey, scaleNotes, type Scale } from "@/theory";
 
 // Every page is prebuilt. Any other address is not found.
 export const dynamicParams = false;
@@ -50,6 +51,7 @@ function titleDetail(scale: Scale) {
 export default async function ScalePage({ params }: PageProps<"/scales/[scale]">) {
   const scale = await findScale(params);
   const { howPlayed } = scale.type;
+  const { key, isParent } = scaleKey(scale);
 
   return (
     <>
@@ -63,6 +65,22 @@ export default async function ScalePage({ params }: PageProps<"/scales/[scale]">
             <p>{howPlayed}</p>
           </Hint>
         )}
+      </Section>
+      <Section heading="Its key">
+        <p>
+          <Link href={keyAddress(pageFor(key))}>
+            <b>
+              <MentionName mention={key} spoken={keyInWords} />
+            </b>
+          </Link>
+          {isParent ? (
+            <>
+              , which has the same notes as <ScaleName scale={scale} />.
+            </>
+          ) : (
+            ", the key on the same root."
+          )}
+        </p>
       </Section>
     </>
   );

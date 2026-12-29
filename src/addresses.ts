@@ -1,4 +1,4 @@
-import type { Chord, Scale } from "@/theory";
+import type { Chord, Key, Scale } from "@/theory";
 
 /** A root in an address, with sharps and flats as words, such as `f-sharp`. */
 function rootPart(root: string): string {
@@ -29,4 +29,13 @@ export function scaleAddressName({ root, type }: Scale): string {
 
 export function scaleAddress(scale: Scale): string {
   return `/scales/${scaleAddressName(scale)}`;
+}
+
+/** The last part of a key's address, such as `f-sharp-major`. */
+export function keyAddressName({ root, type }: Key): string {
+  return `${rootPart(root)}-${type}`;
+}
+
+export function keyAddress(key: Key): string {
+  return `/keys/${keyAddressName(key)}`;
 }

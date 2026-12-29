@@ -1,10 +1,8 @@
 import type { Interval } from "./intervals";
 
-export interface ChordType {
+interface ChordTypeDetails {
   /** How the type is written after a root, such as the `m7` in Am7. */
   symbol: string;
-  /** True when the symbol is a word of its own, as in "C major". */
-  symbolIsWord: boolean;
   /** The type's full name, such as "Minor 7th". */
   name: string;
   /** How the type is written in a page address. */
@@ -12,11 +10,21 @@ export interface ChordType {
   intervals: readonly Interval[];
 }
 
+interface WordSymbol {
+  /** True when the symbol is a word of its own, as in "C major". */
+  symbolIsWord: true;
+  /** The brief form of that word, such as the `m` in Am for A minor. */
+  shortSymbol: string;
+}
+
+export type ChordType = ChordTypeDetails & (WordSymbol | { symbolIsWord: false });
+
 /** Every chord type, in the order the picker shows them. */
 export const chordTypes = [
   {
     symbol: "major",
     symbolIsWord: true,
+    shortSymbol: "",
     name: "Major",
     addressPart: "major",
     intervals: ["1", "3", "5"],
@@ -24,6 +32,7 @@ export const chordTypes = [
   {
     symbol: "minor",
     symbolIsWord: true,
+    shortSymbol: "m",
     name: "Minor",
     addressPart: "minor",
     intervals: ["1", "b3", "5"],

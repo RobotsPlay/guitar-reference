@@ -1,0 +1,18 @@
+/* Wide enough for a key's seven chords to share a row beside the column. */
+@media (min-width: 75em) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+    padding-right: var(--page-gutter);
+  }
+
+  .side {
+    /* Sections inside take their side padding from this. */
+    --page-gutter: 1.375rem;
+
+    margin-block: 1.75rem;
+    border-radius: 16px;
+    background: var(--color-tint);
+  }
+}

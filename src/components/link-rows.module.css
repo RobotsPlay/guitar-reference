@@ -1,0 +1,27 @@
+.rows {
+  list-style: none;
+}
+
+/* The detail drops under a long name instead of squeezing it. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  padding: 0.25rem 0;
+  /* Not the shared rule color, which is too faint on a tint. */
+  border-bottom: 1px solid color-mix(in oklab, var(--color-text) 18%, transparent);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+.detail {
+  color: var(--color-text-soft);
+  font-size: 0.9375rem;
+}

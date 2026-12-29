@@ -95,3 +95,25 @@ test("a scale's link preview names the scale and its notes", async ({ page }) =>
   );
   await expect(preview("image")).toHaveCount(0);
 });
+
+for (const [address, sentence, keyAddress] of [
+  ["d-dorian", "C major, which has the same notes as D Dorian.", "/keys/c-major"],
+  ["a-blues", "A minor, the key on the same root.", "/keys/a-minor"],
+  ["d-flat-natural-minor", "Db minor (C# minor), the key on the same root.", "/keys/c-sharp-minor"],
+] as const) {
+  test(`/scales/${address} links to its key after its notes`, async ({ page }) => {
+    await page.goto(`/scales/${address}`);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Notes", "Its key"]);
+
+    const itsKey = page.getByRole("region", { name: "Its key" });
+    // What is seen, without the words that only screen readers get.
+    const seen = await itsKey.getByRole("paragraph").evaluate((paragraph) => {
+      const copy = paragraph.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("[aria-hidden] + span").forEach((spoken) => spoken.remove());
+      return copy.textContent;
+    });
+    expect(seen).toBe(sentence);
+    await expect(itsKey.getByRole("link")).toHaveAttribute("href", keyAddress);
+    await expectNoSidewaysScrolling(page);
+  });
+}

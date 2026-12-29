@@ -29,6 +29,13 @@ export function noteAbove(root: string, interval: Interval): string {
   return note;
 }
 
+/** The root that has this note at the given interval above it, such as D for C at a b7. */
+export function rootBelow(note: string, interval: Interval): string {
+  const root = Note.transpose(note, `-${tonalNames[interval]}`);
+  if (!root) throw new Error(`"${note}" is not a ${interval} above any root`);
+  return root;
+}
+
 /** The everyday name of a double sharp or flat, such as A for Bbb. Other notes have none. */
 export function simpleName(note: string): string | undefined {
   return Math.abs(Note.get(note).alt) > 1 ? Note.simplify(note) : undefined;
