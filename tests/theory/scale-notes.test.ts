@@ -58,13 +58,13 @@ describe("a scale's notes", () => {
   });
 });
 
-test("only melodic minor scales have a usage note", () => {
-  const withNote = namedScales.filter(({ scale }) => scale.type.usageNote);
+test("only melodic minor scales say how they are played", () => {
+  const withHowPlayed = namedScales.filter(({ scale }) => scale.type.howPlayed);
 
-  expect(withNote).toHaveLength(17);
-  for (const { name, scale } of withNote) {
+  expect(withHowPlayed).toHaveLength(17);
+  for (const { name, scale } of withHowPlayed) {
     expect(name).toMatch(/ melodic minor$/);
-    expect(scale.type.usageNote).toBe(
+    expect(scale.type.howPlayed).toBe(
       "Played the same going up and down. In classical music, it comes down as natural minor.",
     );
   }

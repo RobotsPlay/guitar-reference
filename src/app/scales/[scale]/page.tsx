@@ -49,7 +49,7 @@ function titleDetail(scale: Scale) {
 
 export default async function ScalePage({ params }: PageProps<"/scales/[scale]">) {
   const scale = await findScale(params);
-  const { usageNote } = scale.type;
+  const { howPlayed } = scale.type;
 
   return (
     <>
@@ -58,9 +58,9 @@ export default async function ScalePage({ params }: PageProps<"/scales/[scale]">
       </PageTitle>
       <Section heading="Notes">
         <NoteList notes={scaleNotes(scale)} />
-        {usageNote && (
+        {howPlayed && (
           <Hint>
-            <p>{usageNote}</p>
+            <p>{howPlayed}</p>
           </Hint>
         )}
       </Section>

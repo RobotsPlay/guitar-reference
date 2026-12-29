@@ -7,7 +7,7 @@ export interface ScaleType {
   addressPart: string;
   intervals: readonly Interval[];
   /** A sentence or two on how the scale is played, where players may expect otherwise. */
-  usageNote?: string;
+  howPlayed?: string;
 }
 
 /** Every scale type, in the order the picker shows them. */
@@ -71,7 +71,7 @@ export const scaleTypes: readonly ScaleType[] = [
     name: "melodic minor",
     addressPart: "melodic-minor",
     intervals: ["1", "2", "b3", "4", "5", "6", "7"],
-    usageNote:
+    howPlayed:
       "Played the same going up and down. In classical music, it comes down as natural minor.",
   },
 ];
