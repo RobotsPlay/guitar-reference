@@ -1,7 +1,7 @@
 import { chordNotes, type Chord } from "./chords";
-import { pitchOf, type Interval } from "./intervals";
+import { heightOf, pitchOf, type Interval } from "./intervals";
 import { standard } from "./tunings/standard";
-import type { Finger, StoredShape, Tuning } from "./tunings/tuning";
+import type { Finger, StoredChord, StoredShape, Tuning } from "./tunings/tuning";
 
 export interface PlayedNote {
   /** 0 is the open string. */
@@ -40,25 +40,38 @@ export interface ChordShape {
   lowestFret: number;
   /** The lowest note, when that isn't the root. */
   bassNote?: string;
+  /** What was changed from the source or added, and why. */
+  change?: string;
 }
 
 /** The chord's shapes: the usual one, then the rest from the nut up, those without the root lowest last. */
 export function chordShapes(chord: Chord, tuning: Tuning = standard): ChordShape[] {
-  const stored = tuning.chordShapes?.find(
-    ({ root, type }) => type === chord.type.symbol && pitchOf(root) === pitchOf(chord.root),
-  );
-  const shapes = stored?.shapes.map((shape) => buildShape(chord, tuning, shape)) ?? [];
+  const sameSound = ({ root, type }: StoredChord) =>
+    type === chord.type.symbol && pitchOf(root) === pitchOf(chord.root);
+
+  const stored = tuning.chordShapes?.find(sameSound)?.shapes ?? [];
+  const shapes = stored.map((shape) => buildShape(chord, tuning, shape));
 
   shapes.sort(
     (one, other) =>
       Number(one.bassNote !== undefined) - Number(other.bassNote !== undefined) ||
       one.lowestFret - other.lowestFret,
   );
-  // The usual shape is the root-lowest one nearest the nut, so sorting has put it first.
+  // Sorting has put the root-lowest shape nearest the nut first. That is the usual one, unless
+  // another was picked by hand.
+  const picked = tuning.usualShapes?.find(sameSound);
+  if (picked) {
+    const place = shapes.findIndex(({ strings }) =>
+      strings.every(({ played }, string) => (played?.fret ?? null) === picked.frets[string]),
+    );
+    if (place < 0)
+      throw new Error(`The usual shape picked for ${chord.name} isn't one of its shapes`);
+    shapes.unshift(...shapes.splice(place, 1));
+  }
   return shapes.map((shape, place) => ({ ...shape, isUsual: place === 0 }));
 }
 
-function buildShape(chord: Chord, tuning: Tuning, { frets, fingers }: StoredShape) {
+function buildShape(chord: Chord, tuning: Tuning, { frets, fingers, change }: StoredShape) {
   const names = stringNames(tuning);
   const notes = chordNotes(chord);
 
@@ -78,13 +91,22 @@ function buildShape(chord: Chord, tuning: Tuning, { frets, fingers }: StoredShap
   });
 
   const played = strings.flatMap((string) => string.played ?? []);
-  const lowest = played[0];
+  const lowest = lowestNote(strings, tuning);
   return {
     strings,
     barres: findBarres(strings),
     lowestFret: Math.min(...played.flatMap(({ fret }) => (fret > 0 ? fret : []))),
     bassNote: lowest?.interval === "1" ? undefined : lowest?.note,
+    change,
   };
+}
+
+/** The note that sounds lowest. An open string can sound below a fretted string before it. */
+function lowestNote(strings: ShapeString[], { openStrings }: Tuning): PlayedNote | undefined {
+  const heights = strings.flatMap(({ played }, string) =>
+    played ? [{ played, height: heightOf(openStrings[string]!) + played.fret }] : [],
+  );
+  return heights.sort((one, other) => one.height - other.height)[0]?.played;
 }
 
 /** A finger on more than one string is a barre from the first of them to the last. */

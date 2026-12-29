@@ -1,11 +1,20 @@
-import { describe, expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { ChordChart } from "@/components/chord-chart";
 import { chordShapes, listChords, type ChordShape } from "@/theory";
 import { chordAnswers } from "../data/answer-table";
 import { distanceUp, intervalSize, pitchOf } from "../data/counting-rules";
 import { noteOnString } from "../data/string-reader";
 import { findChord } from "../theory/find-chord";
-import { labels, readCaption, readDrawing, readLines, renderFigures } from "./read-chart";
+import {
+  labels,
+  readCaption,
+  readDrawing,
+  readLines,
+  renderFigures,
+  type Label,
+} from "./read-chart";
+
+type Drawing = ReturnType<typeof readDrawing>;
 
 const render = (shape: ChordShape) => renderFigures(<ChordChart shape={shape} />)[0]!;
 
@@ -19,9 +28,16 @@ const intervalWords: Record<string, string> = {
   "2": "second",
   b3: "flat third",
   "3": "third",
+  "4": "fourth",
   b5: "flat fifth",
   "5": "fifth",
+  "#5": "sharp fifth",
+  "6": "sixth",
   bb7: "double flat seventh",
+  b7: "flat seventh",
+  "7": "seventh",
+  "9": "ninth",
+  "#9": "sharp ninth",
 };
 const noteWords = (note: string) => note.replace(/#$/, " sharp").replace(/(?<=^[A-G])b$/, " flat");
 
@@ -123,82 +139,98 @@ describe("the drawing", () => {
   });
 });
 
-const everyChart = listChords().flatMap((chord) =>
-  chordShapes(chord).flatMap((shape, place) =>
-    labels.map((label) => ({ name: chord.name, chord, shape, place, label })),
-  ),
-);
+const everyChord = listChords().map((chord) => ({ name: chord.name, chord }));
 
-test("every sample chart is read, under all three labels", () => {
-  // 33 shapes, plus Cdim7's four again for B#dim7.
-  expect(everyChart).toHaveLength(37 * 3);
-});
-
-describe.each(everyChart)("$name chart $place under $label", ({ chord, shape, label }) => {
-  const figure = render(shape);
-  const drawing = readDrawing(figure, label);
+// Rendered once per chord and read under every label, because rendering is the slow part.
+describe.each(everyChord)("$name's charts", ({ chord }) => {
   const answer = chordAnswers.find(({ type }) => type === chord.type.symbol)!;
+  let charts: { where: string; label: Label; figure: Element; drawing: Drawing }[];
 
-  test("draws the chord's notes, with solid roots", () => {
-    expect(drawing.hiddenFromScreenReaders).toBe(true);
-    expect(drawing.strings).toHaveLength(6);
-    expect(drawing.rows).toBeGreaterThanOrEqual(4);
-
-    drawing.strings.forEach(({ fret, root, label: printed }, string) => {
-      if (fret === null) return;
-      expect(fret).toBeLessThan(drawing.start + drawing.rows);
-      const read = noteOnString(string, fret);
-      const { halfSteps } = distanceUp(chord.root, read);
-      const interval = answer.notes.find(
-        (note) => intervalSize(note.interval).halfSteps === halfSteps,
-      )?.interval;
-
-      expect(interval, `string ${string} plays ${read}`).toBeDefined();
-      expect(root).toBe(interval === "1");
-      if (label === "intervals") expect(printed).toBe(interval === "1" ? "R" : interval);
-      if (label === "notes") {
-        expect(printed).toMatch(/^[A-G][#b]?$/);
-        expect(pitchOf(printed!)).toBe(pitchOf(read));
-      }
-      if (label === "fingers") expect(printed).toMatch(fret === 0 ? /^$/ : /^[1-4]$/);
-    });
-  });
-
-  test("says what it draws", () => {
-    const barres = drawing.barres.map(({ fret, from, to }) => {
-      const finger = label === "fingers" ? `, finger ${drawing.strings[from]!.label}` : "";
-      return `Barre at fret ${fret}, ${stringNames[from]} string to ${stringNames[to]} string${finger}`;
-    });
-    const strings = drawing.strings.map(({ fret, label: printed }, string) => {
-      const name = `${stringNames[string]} string`;
-      if (fret === null) return `${name}, not played`;
-      const where = fret === 0 ? "open" : `fret ${fret}`;
-      if (!printed) return `${name}, ${where}`;
-      const words = {
-        fingers: `finger ${printed}`,
-        notes: noteWords(printed),
-        intervals: intervalWords[printed],
-      }[label];
-      return `${name}, ${where}, ${words}`;
-    });
-    expect(readLines(figure, label)).toEqual([...barres, ...strings]);
-  });
-
-  test("draws a barre wherever a finger number repeats", () => {
-    if (label !== "fingers") return;
-    const held = Map.groupBy(
-      drawing.strings.flatMap(({ fret, label: finger }, string) =>
-        fret ? [{ fret, finger, string }] : [],
-      ),
-      ({ finger }) => finger,
+  beforeAll(() => {
+    const shapes = chordShapes(chord);
+    const figures = renderFigures(
+      shapes.map((shape, place) => <ChordChart key={place} shape={shape} />),
     );
-    const repeated = [...held.values()].filter((notes) => notes.length > 1);
-    expect(drawing.barres).toEqual(
-      repeated.map((notes) => ({
-        fret: notes[0]!.fret,
-        from: notes[0]!.string,
-        to: notes.at(-1)!.string,
+    expect(figures).toHaveLength(shapes.length);
+    charts = figures.flatMap((figure, place) =>
+      labels.map((label) => ({
+        where: `chart ${place} under ${label}`,
+        label,
+        figure,
+        drawing: readDrawing(figure, label),
       })),
     );
+  });
+  afterAll(() => {
+    charts = [];
+  });
+
+  test("draw the chord's notes, with solid roots", () => {
+    for (const { where, label, drawing } of charts) {
+      expect(drawing.hiddenFromScreenReaders, where).toBe(true);
+      expect(drawing.strings, where).toHaveLength(6);
+      expect(drawing.rows, where).toBeGreaterThanOrEqual(4);
+
+      drawing.strings.forEach(({ fret, root, label: printed }, string) => {
+        if (fret === null) return;
+        expect(fret, where).toBeLessThan(drawing.start + drawing.rows);
+        const read = noteOnString(string, fret);
+        const { halfSteps } = distanceUp(chord.root, read);
+        const interval = answer.notes.find(
+          (note) => intervalSize(note.interval).halfSteps === halfSteps,
+        )?.interval;
+
+        expect(interval, `${where}, string ${string} plays ${read}`).toBeDefined();
+        expect(root, where).toBe(interval === "1");
+        if (label === "intervals") expect(printed, where).toBe(interval === "1" ? "R" : interval);
+        if (label === "notes") {
+          expect(printed, where).toMatch(/^[A-G][#b]?$/);
+          expect(pitchOf(printed!), where).toBe(pitchOf(read));
+        }
+        if (label === "fingers") expect(printed, where).toMatch(fret === 0 ? /^$/ : /^[1-4]$/);
+      });
+    }
+  });
+
+  test("say what they draw", () => {
+    for (const { where, label, figure, drawing } of charts) {
+      const barres = drawing.barres.map(({ fret, from, to }) => {
+        const finger = label === "fingers" ? `, finger ${drawing.strings[from]!.label}` : "";
+        return `Barre at fret ${fret}, ${stringNames[from]} string to ${stringNames[to]} string${finger}`;
+      });
+      const strings = drawing.strings.map(({ fret, label: printed }, string) => {
+        const name = `${stringNames[string]} string`;
+        if (fret === null) return `${name}, not played`;
+        const place = fret === 0 ? "open" : `fret ${fret}`;
+        if (!printed) return `${name}, ${place}`;
+        const words = {
+          fingers: `finger ${printed}`,
+          notes: noteWords(printed),
+          intervals: intervalWords[printed],
+        }[label];
+        return `${name}, ${place}, ${words}`;
+      });
+      expect(readLines(figure, label), where).toEqual([...barres, ...strings]);
+    }
+  });
+
+  test("draw a barre wherever a finger number repeats", () => {
+    for (const { where, drawing } of charts.filter(({ label }) => label === "fingers")) {
+      const held = Map.groupBy(
+        drawing.strings.flatMap(({ fret, label: finger }, string) =>
+          fret ? [{ fret, finger, string }] : [],
+        ),
+        ({ finger }) => finger,
+      );
+      const repeated = [...held.values()]
+        .filter((notes) => notes.length > 1)
+        .map((notes) => ({
+          fret: notes[0]!.fret,
+          from: notes[0]!.string,
+          to: notes.at(-1)!.string,
+        }))
+        .sort((one, other) => one.fret - other.fret);
+      expect(drawing.barres, where).toEqual(repeated);
+    }
   });
 });

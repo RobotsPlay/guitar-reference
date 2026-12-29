@@ -16,6 +16,17 @@ const samplePages = [
   "cdim7",
   "b-sharp-dim7",
   "fsus2",
+  // High frets, two-digit starting frets and an open string beside them.
+  "e5",
+  "dm7-flat-5",
+  "f-sharp-m7",
+  "am9",
+  // The longest labels: #9, #5, and sharps or flats on neighboring strings.
+  "c-sharp-5",
+  "e7-sharp-9",
+  "d-sharp-7-sharp-9",
+  "g-flat-maj9",
+  "c-sharp-aug",
 ];
 
 test("each chart is announced by its caption and read string by string", async ({ page }) => {
@@ -109,10 +120,17 @@ test("the switch stays at the top while the charts scroll", async ({ page }) => 
   expect(top).toBe(0);
 });
 
-test("a chord without shapes yet shows only its notes", async ({ page }) => {
+test("every chord page shows its charts, the usual shape first", async ({ page }) => {
   await page.goto("/chords/am7");
-  await expect(page.getByRole("region", { name: "Notes" })).toBeVisible();
-  await expect(shapes(page)).toHaveCount(0);
+  await expect(charts(page).first()).toHaveAccessibleName("Usual shape");
+  await expect(lines(page, 0)).toHaveText([
+    "low E string, not played",
+    "A string, open",
+    "D string, fret 2, finger 2",
+    "G string, open",
+    "B string, fret 1, finger 1",
+    "high E string, open",
+  ]);
 });
 
 test("charts are two across on a phone and four on a laptop", async ({ page }) => {

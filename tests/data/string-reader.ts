@@ -14,3 +14,11 @@ export function noteOnString(string: number, fret: number): string {
   }
   return pitchNames[(pitchOf(open) + fret) % 12]!;
 }
+
+/** Half steps from the open low E string up to each open string. */
+const openHeights = [0, 5, 10, 15, 19, 24];
+
+/** How high a string and fret sounds, in half steps above the open low E string. */
+export function heightOnString(string: number, fret: number): number {
+  return openHeights[string]! + fret;
+}

@@ -1,5 +1,5 @@
 /**
- * Every shape of the sample chords, copied out by hand from chords-db with the agreed corrections,
+ * Every shape of eight sample chords, copied out by hand from chords-db with the agreed corrections,
  * in the order the page should show them. Frets run from the low E string to the high E string.
  * Bass is given where the root isn't lowest.
  */
@@ -71,8 +71,8 @@ export const sampleShapes: { chord: string; shapes: { frets: string; bass?: stri
   {
     chord: "Fsus2",
     shapes: [
-      { frets: "1 3 3 x 1 3" },
       { frets: "x x 3 5 6 3" },
+      { frets: "1 3 3 x 1 3" },
       { frets: "x 8 10 10 8 8" },
       { frets: "13 10 10 12 13 x" },
     ],
